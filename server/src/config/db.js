@@ -32,6 +32,8 @@ export const connectDB = async () => {
 
   return mongoose.connect(env.mongodbUri, {
     serverSelectionTimeoutMS: 10000,
+    // Prefer IPv4 so ISP DNS64/NAT64 gateways do not mismatch Atlas IPv4 allowlists
+    family: 4,
   });
 };
 
