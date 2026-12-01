@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"background":"#f8f9ff","surface-bright":"#f8f9ff","on-error-container":"#93000a","on-secondary-fixed":"#001d32","on-secondary":"#ffffff","inverse-primary":"#b0c9e8","surface-dim":"#c5dcfb","primary":"#00152a","on-surface-variant":"#43474d","on-tertiary-fixed":"#001b3f","on-surface":"#021d33","secondary-container":"#bddeff","surface-container-low":"#eef4ff","surface-tint":"#49607c","on-primary":"#ffffff","surface-container-high":"#dae9ff","tertiary-fixed-dim":"#abc7ff","tertiary-container":"#002857","surface-container":"#e4efff","on-primary-container":"#7a92b0","primary-fixed-dim":"#b0c9e8","surface":"#f8f9ff","secondary-fixed-dim":"#a9caeb","tertiary-fixed":"#d7e3ff","on-tertiary":"#ffffff","error-container":"#ffdad6","secondary":"#41617e","error":"#ba1a1a","on-primary-fixed":"#011d35","surface-variant":"#d0e4ff","outline":"#74777e","inverse-surface":"#1a324a","on-tertiary-container":"#438ffd","on-primary-fixed-variant":"#314863","on-secondary-fixed-variant":"#284a65","on-background":"#021d33","surface-container-lowest":"#ffffff","on-tertiary-fixed-variant":"#00458e","primary-fixed":"#d1e4ff","surface-container-highest":"#d0e4ff","primary-container":"#102a43","on-error":"#ffffff","inverse-on-surface":"#e9f1ff","outline-variant":"#c3c6ce","secondary-fixed":"#cde5ff","tertiary":"#001432","on-secondary-container":"#42627f"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-lg":"1.5rem","space-xl":"2.5rem","space-md":"1rem","gutter":"1.5rem","margin":"1.5rem","space-sm":"0.5rem","space-xs":"0.25rem"},"fontFamily":{"title-md":["Inter"],"label-lg":["Inter"],"body-sm":["Inter"],"body-md":["Inter"],"display-lg":["Inter"],"headline-md":["Inter"],"headline-lg-mobile":["Inter"],"label-md":["Inter"],"label-sm":["Inter"],"headline-sm":["Inter"],"body-lg":["Inter"],"display-lg-mobile":["Inter"],"headline-lg":["Inter"]},"fontSize":{"title-md":["18px",{"lineHeight":"26px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.015em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.03em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.005em","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-primary-container text-on-primary z-50 flex flex-col justify-between py-space-lg"><div class="px-space-lg"><div class="flex items-center gap-space-sm mb-space-sm"><img alt="Independent IT Career Support Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrC86iOdbbljKRv-1Uqp-qAWLv_jjx8tsAWZScJ5eiwujua6xD3XDRfDyreQ8GbcJuZWiPaU1spnGtwS6BA1neTnCQTIL0NXwcU5wxFE7fAkguRR8kvjq62yHzIU3CMcN_We3vE45e6tlA5hlqcEM5BmZ0Mi88XlDI976OegzzXLJ4TBc8ScgJuYOuCAQ8o-4MhKjBCIVMRPt1ZfvG43pZrDizj7t3DuFdp8V46pFqa25A"/><span class="font-title-md text-title-md text-on-primary tracking-tight">IT Career Support</span></div><div class="mb-space-xl"><span class="inline-block px-space-sm py-space-xs rounded bg-primary text-primary-fixed font-label-sm text-label-sm uppercase tracking-wider">Admin Portal</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary text-on-primary font-semibold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-primary-fixed hover:bg-primary hover:text-on-primary transition-colors" data-path="dashboard-overview" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard Overview</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg transition-colors bg-primary text-on-primary font-semibold" data-path="candidate-management" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Candidate Management</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-primary-fixed hover:bg-primary hover:text-on-primary transition-colors" data-path="inquiry-management" href="#"><span class="material-symbols-outlined text-[20px]">mail</span><span>Inquiry Management</span></a></nav></div><div class="px-space-lg"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-primary-fixed hover:bg-primary hover:text-on-primary transition-colors" data-path="sign-out" href="#"><span class="material-symbols-outlined text-[20px]">logout</span><span>Sign Out</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40"><div class="h-16 w-full px-8 flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-sm bg-surface-container-low rounded-lg px-space-md py-space-sm w-full max-w-md"><span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span><input class="bg-transparent w-full font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none" placeholder="Search candidates, inquiries, or roles..." type="search"/></div><div class="flex items-center gap-space-lg"><button aria-label="Notifications" class="relative p-space-xs rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="flex items-center gap-space-sm"><span class="font-label-lg text-label-lg text-on-surface hidden sm:inline">Admin</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen w-full px-8"><div class="flex flex-col w-full pb-space-xl">
+<!-- Top Editorial Header & Summary Strip -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg py-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">02 / Talent Pipeline</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">/</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">US IT Recruitment</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Candidate Management</h1>
+</div>
+<!-- Compact Pipeline Metrics -->
+<div class="flex flex-wrap items-center gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl px-space-lg py-space-md shadow-sm flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">group</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Active</p>
+<p class="font-headline-sm text-headline-sm text-on-surface" id="metric-total">142</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl px-space-lg py-space-md shadow-sm flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[20px]">pending_actions</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Under Review</p>
+<p class="font-headline-sm text-headline-sm text-on-surface" id="metric-review">28</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl px-space-lg py-space-md shadow-sm flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px]">handshake</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">In Progress</p>
+<p class="font-headline-sm text-headline-sm text-on-surface" id="metric-progress">19</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Filter Bar -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm mb-space-lg flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md flex-1">
+<!-- Search Input -->
+<div class="flex items-center gap-space-sm bg-surface-container-low rounded-lg px-space-md h-11 flex-1 max-w-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent w-full font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none" id="candidate-search" placeholder="Search by name, email, or skills (e.g., Spring Boot, AWS)..." type="search"/>
+</div>
+<!-- Technology Filter -->
+<div class="relative min-w-[180px]">
+<select class="w-full h-11 bg-surface-container-low rounded-lg px-space-md font-label-lg text-label-lg text-on-surface appearance-none focus:outline-none cursor-pointer pr-10" id="tech-filter">
+<option value="ALL">All Technologies</option>
+<option value="Java">Java</option>
+<option value=".NET">.NET</option>
+<option value="Python">Python</option>
+<option value="Full Stack">Full Stack</option>
+<option value="Cloud">Cloud</option>
+<option value="DevOps">DevOps</option>
+</select>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<!-- Status Filter -->
+<div class="relative min-w-[190px]">
+<select class="w-full h-11 bg-surface-container-low rounded-lg px-space-md font-label-lg text-label-lg text-on-surface appearance-none focus:outline-none cursor-pointer pr-10" id="status-filter">
+<option value="ALL">All Statuses</option>
+<option value="New">New</option>
+<option value="Under Review">Under Review</option>
+<option value="Contacted">Contacted</option>
+<option value="Assistance in Progress">Assistance in Progress</option>
+<option value="Closed">Closed</option>
+</select>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex items-center justify-between lg:justify-end gap-space-sm">
+<button class="px-space-md h-11 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-lg text-label-lg transition-colors flex items-center gap-space-xs" id="reset-filters" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Reset</span>
+</button>
+<button class="px-space-lg h-11 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg transition-colors flex items-center gap-space-xs shadow-sm" onclick="openAddToast('Exporting filtered candidate roster to CSV...')" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- Split View: Left/Main Table + Right-Side Detail Drawer -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- Left/Main Candidate Table (7 cols on XL) -->
+<div class="xl:col-span-7 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="px-space-lg py-space-md bg-surface-container-low/60 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-title-md text-title-md text-on-surface">Candidate Roster</span>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md" id="roster-count">6 candidates</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline">Click any row to inspect profile &amp; notes</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/40 text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="py-space-md px-space-lg">Candidate</th>
+<th class="py-space-md px-space-md">Technology</th>
+<th class="py-space-md px-space-md">Exp.</th>
+<th class="py-space-md px-space-md">Resume</th>
+<th class="py-space-md px-space-md">Submitted</th>
+<th class="py-space-md px-space-lg">Status</th>
+</tr>
+</thead>
+<tbody id="candidate-table-body">
+<!-- Rows populated by JS -->
+</tbody>
+</table>
+</div>
+<!-- Empty State (hidden by default) -->
+<div class="hidden py-space-xl px-space-lg text-center flex flex-col items-center justify-center gap-space-sm" id="empty-state">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[24px]">person_search</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface">No matching candidates found</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">Try adjusting your search query, technology filter, or status selection.</p>
+</div>
+</div>
+<!-- Right-Side Candidate Detail & Internal Notes Panel (5 cols on XL) -->
+<aside class="xl:col-span-5 bg-surface-container-lowest rounded-xl shadow-md p-space-lg flex flex-col gap-space-lg sticky top-20" id="detail-drawer">
+<!-- Candidate Header -->
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-center gap-space-md min-w-0">
+<img class="w-14 h-14 rounded-xl object-cover shadow-sm shrink-0" data-alt="Professional corporate headshot portrait of a confident US IT software engineer in smart business casual attire, soft neutral studio background, clean modern lighting, trustworthy expression, navy and slate color palette." id="detail-avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAepR2ECeNQHkv7SuCNHFsILXUlUDtJ7yeL1AKQHHRnRFCrBq-Xy3XfiOgroKwEeZfsILrpiwMrwskbcLMRRM-xiUMebJQ8zb2trWLC4wLgw4_VZBDFhnhvAg4l_xl48yywn3LL9oZi0Gucli6RCqV_1pBm0VYJboGnYdcMaTHMNH-oZTzn5OTAFHXUTRQHyS3Vn6TZ4OkKpGp_719MrAS4fBXNTMyD7ZAn9KFHBiwN"/>
+<div class="min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate" id="detail-name">Marcus Vance</h2>
+<span class="px-space-sm py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md" id="detail-status-badge">Under Review</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate" id="detail-role">Senior Java &amp; Cloud Architect • 9 yrs exp</p>
+</div>
+</div>
+<button aria-label="Copy profile link" class="p-space-sm rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors shrink-0" onclick="openAddToast('Candidate profile link copied to clipboard')" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+</div>
+<!-- Contact & Metadata Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm bg-surface-container-low rounded-xl p-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0">mail</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate" id="detail-email">m.vance@cloudmail.io</span>
+</div>
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0">call</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate" id="detail-phone">(512) 849-3021</span>
+</div>
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0">location_on</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate" id="detail-location">Austin, TX (Remote / Hybrid)</span>
+</div>
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0">calendar_today</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate" id="detail-submitted">Submitted Oct 24, 2024</span>
+</div>
+</div>
+<!-- Skills & Consent Status -->
+<div class="flex flex-col gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-space-xs">Core Tech Stack</span>
+<div class="flex flex-wrap gap-space-xs" id="detail-skills">
+<span class="px-space-sm py-1 rounded-md bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">Java 17</span>
+<span class="px-space-sm py-1 rounded-md bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">Spring Boot</span>
+<span class="px-space-sm py-1 rounded-md bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">AWS</span>
+<span class="px-space-sm py-1 rounded-md bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">Kubernetes</span>
+</div>
+</div>
+<!-- Consent Status Card -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant text-[20px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Candidate Consent</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Compliance &amp; Privacy</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-1 rounded-md bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md" id="detail-review-consent">Review: Yes</span>
+<span class="px-space-sm py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-md text-label-md" id="detail-share-consent">Share: Yes</span>
+</div>
+</div>
+</div>
+<!-- Secure Resume Preview / Download -->
+<div class="bg-primary-container text-on-primary rounded-xl p-space-md flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]">description</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-primary truncate" id="detail-resume-name">Marcus_Vance_Resume_2024.pdf</p>
+<p class="font-label-sm text-label-sm text-primary-fixed-dim">Encrypted • Virus Scanned</p>
+</div>
+</div>
+<button class="px-space-md py-space-sm rounded-lg bg-on-tertiary-container text-on-tertiary hover:opacity-90 font-label-lg text-label-lg transition-opacity shrink-0 flex items-center gap-space-xs" onclick="openAddToast('Opening secure resume viewer...')" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span>Preview</span>
+</button>
+</div>
+<!-- Internal Notes & Timestamped History -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="internal-note-input">Internal Recruiter Notes</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Private • Admin Only</span>
+</div>
+<textarea class="w-full bg-surface-container-low rounded-xl p-space-md font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none resize-none" id="internal-note-input" placeholder="Add call summary, salary expectations, or client fit notes..." rows="3"></textarea>
+<div class="flex justify-end">
+<button class="px-space-md py-space-xs rounded-lg bg-secondary text-on-secondary hover:bg-primary font-label-lg text-label-lg transition-colors flex items-center gap-space-xs" id="save-note-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">add_comment</span>
+<span>Save Note</span>
+</button>
+</div>
+<!-- Note History List -->
+<div class="flex flex-col gap-space-sm max-h-44 overflow-y-auto pr-1 mt-space-xs" id="note-history">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- Follow-up Action Buttons -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm pt-space-xs">
+<button class="px-space-md py-space-sm rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg transition-colors flex items-center justify-center gap-space-xs" onclick="openAddToast('Opening calendar scheduler for candidate call...')" type="button">
+<span class="material-symbols-outlined text-[18px]">phone_in_talk</span>
+<span>Schedule Call</span>
+</button>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-colors flex items-center justify-center gap-space-xs" onclick="openAddToast('Composing email to candidate...')" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Send Email</span>
+</button>
+<button class="px-space-md py-space-sm rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant hover:bg-surface-container-high font-label-lg text-label-lg transition-colors flex items-center justify-center gap-space-xs" id="quick-advance-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+<span>Update Status</span>
+</button>
+</div>
+</aside>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-space-sm bg-inverse-surface text-inverse-on-surface px-space-lg py-space-md rounded-xl shadow-xl font-label-lg text-label-lg transition-all" id="admin-toast">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]">info</span>
+<span id="admin-toast-msg">Action completed</span>
+</div>
+</div>
+<script>
+  const candidates = [
+    {
+      id: 1,
+      name: "Marcus Vance",
+      email: "m.vance@cloudmail.io",
+      phone: "(512) 849-3021",
+      location: "Austin, TX (Remote / Hybrid)",
+      technology: "Java",
+      role: "Senior Java & Cloud Architect",
+      experience: "9 yrs",
+      resumeName: "Marcus_Vance_Resume_2024.pdf",
+      submitted: "Oct 24, 2024",
+      status: "Under Review",
+      reviewConsent: "Yes",
+      shareConsent: "Yes",
+      skills: ["Java 17", "Spring Boot", "AWS", "Kubernetes", "Kafka"],
+      notes: [
+        { author: "Admin", time: "Oct 24, 2:15 PM", text: "Strong microservices background. Verified US Citizen, open to C2H in Austin or remote." },
+        { author: "Admin", time: "Oct 24, 11:05 AM", text: "Resume parsed and screened. Matches FinTech client requirements." }
+      ]
+    },
+    {
+      id: 2,
+      name: "Elena Rostova",
+      email: "elena.rostova@devmail.com",
+      phone: "(206) 441-9823",
+      location: "Seattle, WA (Remote)",
+      technology: "Cloud",
+      role: "Principal Cloud Infrastructure Engineer",
+      experience: "11 yrs",
+      resumeName: "Elena_Rostova_CV_2024.pdf",
+      submitted: "Oct 23, 2024",
+      status: "Assistance in Progress",
+      reviewConsent: "Yes",
+      shareConsent: "Yes",
+      skills: ["AWS", "Terraform", "GCP", "Python", "IAM"],
+      notes: [
+        { author: "Admin", time: "Oct 23, 4:40 PM", text: "Completed initial technical screen. Submitting profile to Enterprise Cloud team." }
+      ]
+    },
+    {
+      id: 3,
+      name: "Devon Brooks",
+      email: "dbrooks.net@outlook.com",
+      phone: "(312) 774-1109",
+      location: "Chicago, IL (Hybrid)",
+      technology: ".NET",
+      role: "Lead .NET Core Developer",
+      experience: "7 yrs",
+      resumeName: "Devon_Brooks_Resume.docx",
+      submitted: "Oct 22, 2024",
+      status: "Contacted",
+      reviewConsent: "Yes",
+      shareConsent: "No",
+      skills: ["C#", ".NET 8", "Azure", "SQL Server", "React"],
+      notes: [
+        { author: "Admin", time: "Oct 22, 3:10 PM", text: "Left voicemail and sent follow-up email. Candidate prefers direct-hire roles only." }
+      ]
+    },
+    {
+      id: 4,
+      name: "Priya Nair",
+      email: "priya.nair@pytech.io",
+      phone: "(408) 912-6540",
+      location: "San Jose, CA (Onsite / Hybrid)",
+      technology: "Python",
+      role: "Senior Data & Python Engineer",
+      experience: "6 yrs",
+      resumeName: "Priya_Nair_Data_Eng.pdf",
+      submitted: "Oct 21, 2024",
+      status: "New",
+      reviewConsent: "Yes",
+      shareConsent: "Yes",
+      skills: ["Python", "PySpark", "Snowflake", "Airflow", "dbt"],
+      notes: [
+        { author: "System", time: "Oct 21, 9:30 AM", text: "New candidate intake submitted via portal." }
+      ]
+    },
+    {
+      id: 5,
+      name: "Lucas Meyer",
+      email: "lucas.meyer@fullstack.dev",
+      phone: "(646) 338-7210",
+      location: "New York, NY (Hybrid)",
+      technology: "Full Stack",
+      role: "Staff Full Stack Engineer",
+      experience: "8 yrs",
+      resumeName: "Lucas_Meyer_FullStack.pdf",
+      submitted: "Oct 19, 2024",
+      status: "Assistance in Progress",
+      reviewConsent: "Yes",
+      shareConsent: "Yes",
+      skills: ["TypeScript", "React", "Node.js", "PostgreSQL", "GraphQL"],
+      notes: [
+        { author: "Admin", time: "Oct 20, 1:20 PM", text: "Interview scheduled with client VP of Engineering for Thursday." }
+      ]
+    },
+    {
+      id: 6,
+      name: "Hannah Abbott",
+      email: "h.abbott@opsgrid.net",
+      phone: "(720) 559-4812",
+      location: "Denver, CO (Remote)",
+      technology: "DevOps",
+      role: "Site Reliability & DevOps Engineer",
+      experience: "5 yrs",
+      resumeName: "Hannah_Abbott_SRE.pdf",
+      submitted: "Oct 15, 2024",
+      status: "Closed",
+      reviewConsent: "Yes",
+      shareConsent: "No",
+      skills: ["Docker", "Kubernetes", "GitHub Actions", "Prometheus", "Go"],
+      notes: [
+        { author: "Admin", time: "Oct 18, 5:00 PM", text: "Candidate accepted an internal offer. Marked as Closed." }
+      ]
+    }
+  ];
+
+  let selectedCandidateId = 1;
+
+  const statusStyles = {
+    "New": "bg-surface-container text-on-surface",
+    "Under Review": "bg-tertiary-fixed text-on-tertiary-fixed-variant",
+    "Contacted": "bg-secondary-fixed text-on-secondary-fixed",
+    "Assistance in Progress": "bg-secondary-container text-on-secondary-container",
+    "Closed": "bg-surface-container-low text-on-surface-variant"
+  };
+
+  function renderTable() {
+    const searchVal = document.getElementById("candidate-search").value.toLowerCase().trim();
+    const techVal = document.getElementById("tech-filter").value;
+    const statusVal = document.getElementById("status-filter").value;
+
+    const filtered = candidates.filter(c => {
+      const matchesSearch = !searchVal ||
+        c.name.toLowerCase().includes(searchVal) ||
+        c.email.toLowerCase().includes(searchVal) ||
+        c.skills.some(s => s.toLowerCase().includes(searchVal));
+      const matchesTech = techVal === "ALL" || c.technology === techVal;
+      const matchesStatus = statusVal === "ALL" || c.status === statusVal;
+      return matchesSearch && matchesTech && matchesStatus;
+    });
+
+    const tbody = document.getElementById("candidate-table-body");
+    const emptyState = document.getElementById("empty-state");
+    document.getElementById("roster-count").textContent = `${filtered.length} candidate${filtered.length === 1 ? "" : "s"}`;
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = "";
+      emptyState.classList.remove("hidden");
+      return;
+    }
+
+    emptyState.classList.add("hidden");
+    tbody.innerHTML = filtered.map(c => {
+      const isSelected = c.id === selectedCandidateId;
+      const rowBg = isSelected ? "bg-surface-container-low" : "bg-surface-container-lowest hover:bg-surface-container-low/50";
+      const badgeClass = statusStyles[c.status] || "bg-surface-container text-on-surface";
+
+      return `
+        <tr onclick="selectCandidate(${c.id})" class="${rowBg} cursor-pointer transition-colors">
+          <td class="py-space-md px-space-lg">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label-lg text-label-lg text-on-surface truncate">${c.name}</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant truncate">${c.email}</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">${c.phone}</span>
+            </div>
+          </td>
+          <td class="py-space-md px-space-md">
+            <span class="px-space-sm py-1 rounded-md bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md whitespace-nowrap">${c.technology}</span>
+          </td>
+          <td class="py-space-md px-space-md font-body-sm text-body-sm text-on-surface whitespace-nowrap">${c.experience}</td>
+          <td class="py-space-md px-space-md">
+            <button type="button" onclick="event.stopPropagation(); openAddToast('Downloading ${c.resumeName}...')" class="inline-flex items-center gap-1 font-label-md text-label-md text-on-tertiary-fixed-variant hover:underline">
+              <span class="material-symbols-outlined text-[16px]">lock</span>
+              <span>Secure File</span>
+            </button>
+          </td>
+          <td class="py-space-md px-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">${c.submitted}</td>
+          <td class="py-space-md px-space-lg" onclick="event.stopPropagation()">
+            <select onchange="updateCandidateStatus(${c.id}, this.value)" class="px-space-sm py-1 rounded-full font-label-md text-label-md ${badgeClass} focus:outline-none cursor-pointer">
+              ${["New", "Under Review", "Contacted", "Assistance in Progress", "Closed"].map(st =>
+                `<option value="${st}" ${c.status === st ? "selected" : ""}>${st}</option>`
+              ).join("")}
+            </select>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function selectCandidate(id) {
+    selectedCandidateId = id;
+    const c = candidates.find(item => item.id === id);
+    if (!c) return;
+
+    document.getElementById("detail-name").textContent = c.name;
+    document.getElementById("detail-role").textContent = `${c.role} • ${c.experience} exp`;
+    document.getElementById("detail-email").textContent = c.email;
+    document.getElementById("detail-phone").textContent = c.phone;
+    document.getElementById("detail-location").textContent = c.location;
+    document.getElementById("detail-submitted").textContent = `Submitted ${c.submitted}`;
+    document.getElementById("detail-resume-name").textContent = c.resumeName;
+
+    const badge = document.getElementById("detail-status-badge");
+    badge.textContent = c.status;
+    badge.className = `px-space-sm py-0.5 rounded-full font-label-md text-label-md ${statusStyles[c.status] || "bg-surface-container text-on-surface"}`;
+
+    document.getElementById("detail-review-consent").textContent = `Review: ${c.reviewConsent}`;
+    const shareEl = document.getElementById("detail-share-consent");
+    shareEl.textContent = `Share: ${c.shareConsent}`;
+    shareEl.className = c.shareConsent === "Yes"
+      ? "px-space-sm py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-md text-label-md"
+      : "px-space-sm py-1 rounded-md bg-error-container text-on-error-container font-label-md text-label-md";
+
+    document.getElementById("detail-skills").innerHTML = c.skills.map(s =>
+      `<span class="px-space-sm py-1 rounded-md bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">${s}</span>`
+    ).join("");
+
+    renderNotes(c.notes);
+    renderTable();
+  }
+
+  function renderNotes(notes) {
+    const container = document.getElementById("note-history");
+    container.innerHTML = notes.map(n => `
+      <div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1">
+        <div class="flex items-center justify-between">
+          <span class="font-label-md text-label-md text-on-surface">${n.author}</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant">${n.time}</span>
+        </div>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">${n.text}</p>
+      </div>
+    `).join("");
+  }
+
+  function updateCandidateStatus(id, newStatus) {
+    const c = candidates.find(item => item.id === id);
+    if (!c) return;
+    c.status = newStatus;
+    if (id === selectedCandidateId) {
+      selectCandidate(id);
+    } else {
+      renderTable();
+    }
+    openAddToast(`Updated ${c.name}'s status to "${newStatus}"`);
+  }
+
+  document.getElementById("save-note-btn").addEventListener("click", () => {
+    const input = document.getElementById("internal-note-input");
+    const text = input.value.trim();
+    if (!text) return;
+    const c = candidates.find(item => item.id === selectedCandidateId);
+    if (!c) return;
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    c.notes.unshift({ author: "Admin", time: `Today, ${timeStr}`, text });
+    input.value = "";
+    renderNotes(c.notes);
+    openAddToast("Internal note saved");
+  });
+
+  document.getElementById("quick-advance-btn").addEventListener("click", () => {
+    const order = ["New", "Under Review", "Contacted", "Assistance in Progress", "Closed"];
+    const c = candidates.find(item => item.id === selectedCandidateId);
+    if (!c) return;
+    const nextIdx = (order.indexOf(c.status) + 1) % order.length;
+    updateCandidateStatus(c.id, order[nextIdx]);
+  });
+
+  document.getElementById("candidate-search").addEventListener("input", renderTable);
+  document.getElementById("tech-filter").addEventListener("change", renderTable);
+  document.getElementById("status-filter").addEventListener("change", renderTable);
+  document.getElementById("reset-filters").addEventListener("click", () => {
+    document.getElementById("candidate-search").value = "";
+    document.getElementById("tech-filter").value = "ALL";
+    document.getElementById("status-filter").value = "ALL";
+    renderTable();
+  });
+
+  let toastTimeout;
+  function openAddToast(msg) {
+    const toast = document.getElementById("admin-toast");
+    document.getElementById("admin-toast-msg").textContent = msg;
+    toast.classList.remove("hidden");
+    toast.classList.add("flex");
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toast.classList.add("hidden");
+      toast.classList.remove("flex");
+    }, 3000);
+  }
+
+  selectCandidate(1);
+</script></main></div></body></html>

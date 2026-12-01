@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>Independent IT Career Support | US IT Candidate Advisory</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        scroll-behavior: smooth;
+      }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f0f4fb; }
+    ::-webkit-scrollbar-thumb { background: #b0c9e8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #41617e; }
+
+    /* Custom Floating Keyframes */
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+    @keyframes float-reverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(9px) rotate(-1.5deg); }
+    }
+    @keyframes pulse-subtle {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+    @keyframes beam-glow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .animate-float-1 { animation: float-slow 6s ease-in-out infinite; }
+    .animate-float-2 { animation: float-reverse 7s ease-in-out infinite 0.5s; }
+    .animate-float-3 { animation: float-slow 5.5s ease-in-out infinite 1.2s; }
+    .animate-pulse-glow { animation: pulse-subtle 4s ease-in-out infinite; }
+
+    .radial-mesh {
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(189, 222, 255, 0.35) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(209, 228, 255, 0.4) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(229, 238, 255, 0.45) 0px, transparent 60%);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(209, 228, 255, 0.7);
+    }
+    .dark-glass {
+      background: rgba(16, 42, 67, 0.94);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(176, 201, 232, 0.2);
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed": "#001b3f",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed-dim": "#a9caeb",
+            "primary-fixed-dim": "#b0c9e8",
+            "on-secondary-container": "#42627f",
+            "on-tertiary-fixed-variant": "#00458e",
+            "tertiary-container": "#002857",
+            "primary": "#00152a",
+            "secondary": "#41617e",
+            "on-tertiary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "background": "#f8f9ff",
+            "surface-variant": "#d1e4ff",
+            "surface-container-highest": "#d1e4ff",
+            "inverse-on-surface": "#eaf1ff",
+            "outline": "#74777e",
+            "secondary-container": "#bddeff",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#284a65",
+            "primary-fixed": "#d1e4ff",
+            "surface": "#f8f9ff",
+            "on-error-container": "#93000a",
+            "primary-container": "#102a43",
+            "on-secondary-fixed": "#001d32",
+            "tertiary-fixed": "#d7e3ff",
+            "error": "#ba1a1a",
+            "outline-variant": "#c3c6ce",
+            "surface-container-low": "#eef4ff",
+            "tertiary-fixed-dim": "#abc7ff",
+            "on-background": "#081d30",
+            "inverse-primary": "#b0c9e8",
+            "on-primary-container": "#7a92b0",
+            "inverse-surface": "#1f3246",
+            "error-container": "#ffdad6",
+            "on-tertiary-container": "#438ffd",
+            "surface-container": "#e5eeff",
+            "on-primary": "#ffffff",
+            "tertiary": "#001432",
+            "surface-tint": "#49607c",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#cde5ff",
+            "surface-container-high": "#dbe9ff",
+            "on-surface-variant": "#43474d",
+            "on-primary-fixed-variant": "#314863",
+            "surface-dim": "#c9dcf7",
+            "on-primary-fixed": "#011d35",
+            "on-surface": "#081d30"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "3xl": "1.5rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            body: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background text-on-surface font-sans selection:bg-secondary-container selection:text-primary min-h-screen flex flex-col antialiased">
+<!-- HEADER -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-md border-b border-surface-container-highest/60 transition-all">
+<div class="h-16 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-space-md">
+<a class="flex items-center gap-3 shrink-0 group" data-path="home" href="#">
+<div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm group-hover:bg-on-tertiary-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-base text-primary tracking-tight leading-tight">Independent IT Career Support</span>
+<span class="text-[10px] tracking-widest uppercase font-semibold text-secondary">US IT Candidate Advisory</span>
+</div>
+</a>
+<nav class="hidden lg:flex items-center gap-6" data-active-classes="text-primary font-semibold">
+<a aria-current="page" class="text-sm font-semibold text-primary py-1 border-b-2 border-primary" data-path="home" href="#">Home</a>
+<a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors py-1" data-path="our-services" href="#services">Our Services</a>
+<a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors py-1" data-path="about-our-team" href="#journey">Career Pathway</a>
+<a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors py-1" data-path="how-it-works" href="#how-it-works">How It Works</a>
+<a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors py-1" data-path="contact-us" href="#faq">FAQ</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary font-semibold text-xs sm:text-sm shadow-sm hover:shadow-md hover:bg-primary-container transition-all overflow-hidden" data-path="submit-your-profile" href="#submit">
+<span class="relative z-10">Submit Your Profile</span>
+<span class="material-symbols-outlined text-sm relative z-10 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+<div class="absolute inset-0 bg-gradient-to-r from-on-tertiary-container to-secondary-container opacity-0 group-hover:opacity-20 transition-opacity"></div>
+</a>
+<button aria-label="Toggle menu" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- MOBILE DRAWER -->
+<div class="hidden fixed inset-x-0 top-16 bg-surface-container-lowest/95 backdrop-blur-xl border-b border-surface-container-highest z-40 p-6 space-y-4 shadow-xl lg:hidden" id="mobile-menu">
+<a class="block font-medium text-primary py-2" data-path="home" href="#">Home</a>
+<a class="block font-medium text-on-surface-variant hover:text-primary py-2" data-path="our-services" href="#services">Our Services</a>
+<a class="block font-medium text-on-surface-variant hover:text-primary py-2" data-path="about-our-team" href="#journey">Career Pathway</a>
+<a class="block font-medium text-on-surface-variant hover:text-primary py-2" data-path="how-it-works" href="#how-it-works">How It Works</a>
+<a class="block font-medium text-on-surface-variant hover:text-primary py-2" data-path="contact-us" href="#faq">FAQ &amp; Contact</a>
+</div>
+<main class="w-full pt-16 flex-grow">
+<!-- 1. HERO SECTION -->
+<section class="relative overflow-hidden radial-mesh py-16 lg:py-24 border-b border-surface-container-high/60">
+<!-- Background Ambient Blobs -->
+<div class="absolute top-10 left-1/4 w-96 h-96 bg-secondary-container/40 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse-glow"></div>
+<div class="absolute bottom-10 right-10 w-96 h-96 bg-primary-fixed/40 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Left: Copy & CTAs -->
+<div class="lg:col-span-7 space-y-6">
+<!-- Tagline Ribbon Badge -->
+<div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container-lowest shadow-sm border border-surface-container-highest/80">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-on-tertiary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-on-tertiary-container"></span>
+</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary">Your Skills. Your Ambition. Your Next Opportunity.</span>
+</div>
+<h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-primary leading-[1.12] tracking-tight">
+            Your Next Big Career Move <br class="hidden sm:inline"/>Starts Here.
+          </h1>
+<p class="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
+            We help IT professionals strengthen their profiles, discover career opportunities, and navigate their journey toward opportunities with leading companies.
+          </p>
+<!-- Core Value Micro-Pills -->
+<div class="flex flex-wrap gap-2.5 pt-1 text-xs font-medium text-secondary">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface-container-low border border-surface-container-high">
+<span class="material-symbols-outlined text-[15px] text-on-tertiary-container">check_circle</span> Independent Candidate Focus
+            </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface-container-low border border-surface-container-high">
+<span class="material-symbols-outlined text-[15px] text-on-tertiary-container">check_circle</span> 1-on-1 Guidance
+            </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface-container-low border border-surface-container-high">
+<span class="material-symbols-outlined text-[15px] text-on-tertiary-container">check_circle</span> US Market Aligned
+            </span>
+</div>
+<!-- CTAs -->
+<div class="flex flex-wrap items-center gap-4 pt-3">
+<a class="group relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-primary text-on-primary font-semibold text-sm shadow-md hover:shadow-lg hover:bg-primary-container transition-all" data-path="submit-your-profile" href="#submit">
+<span>Submit Your Profile</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-surface-container-lowest text-primary font-semibold text-sm border border-outline-variant/60 shadow-sm hover:bg-surface-container-low hover:border-outline transition-all" href="#services">
+              Explore Our Services
+            </a>
+</div>
+<!-- Candid Identity Note -->
+<div class="pt-2 flex items-center gap-2 text-xs text-secondary/80">
+<span class="material-symbols-outlined text-sm text-secondary">info</span>
+<span>Independent freelance advisory team. We are not an employer or staffing agency with placement guarantees.</span>
+</div>
+</div>
+<!-- Right: Interactive Candidate Profile Visual Card -->
+<div class="lg:col-span-5 relative flex justify-center">
+<!-- Floating Glow Elements -->
+<div class="w-full max-w-md relative">
+<!-- Drifting Tech Badges (Floating Keyframes) -->
+<div class="absolute -top-5 -left-4 z-20 animate-float-1">
+<div class="glass-card shadow-lg px-3 py-1.5 rounded-lg flex items-center gap-1.5 border border-secondary-container">
+<span class="w-2 h-2 rounded-full bg-blue-600"></span>
+<span class="text-xs font-bold text-primary">AWS &amp; Cloud</span>
+</div>
+</div>
+<div class="absolute -top-7 -right-2 z-20 animate-float-2">
+<div class="glass-card shadow-lg px-3 py-1.5 rounded-lg flex items-center gap-1.5 border border-secondary-container">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold text-primary">Java &amp; Spring</span>
+</div>
+</div>
+<div class="absolute top-1/2 -left-8 z-20 animate-float-3">
+<div class="glass-card shadow-lg px-3 py-1.5 rounded-lg flex items-center gap-1.5 border border-secondary-container">
+<span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+<span class="text-xs font-bold text-primary">React &amp; Node</span>
+</div>
+</div>
+<div class="absolute -bottom-4 -right-4 z-20 animate-float-1">
+<div class="glass-card shadow-lg px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 border border-secondary-container">
+<span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+<span class="text-xs font-bold text-primary">DevOps / CI-CD</span>
+</div>
+</div>
+<!-- Central Candidate Profile Card -->
+<div class="glass-card rounded-2xl p-6 sm:p-7 shadow-xl border border-surface-container-highest relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed/30 rounded-bl-full pointer-events-none"></div>
+<!-- Candidate Header -->
+<div class="flex items-start justify-between gap-4 pb-5 border-b border-surface-container-high">
+<div class="flex items-center gap-3.5">
+<div class="w-13 h-13 w-12 h-12 rounded-xl bg-gradient-to-tr from-primary to-secondary text-on-primary flex items-center justify-center font-bold text-lg shadow-sm">
+                    MV
+                  </div>
+<div>
+<div class="flex items-center gap-1.5">
+<h4 class="font-bold text-primary text-base">Marcus V.</h4>
+<span class="material-symbols-outlined text-on-tertiary-container text-base" title="Verified Intake">verified</span>
+</div>
+<p class="text-xs font-medium text-secondary">Senior Cloud &amp; DevOps Specialist</p>
+<p class="text-[11px] text-outline">Austin, TX • Open to US Hybrid / Remote</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Active Intake
+                </span>
+</div>
+<!-- Progress & Metric Overview -->
+<div class="py-4 space-y-3">
+<div class="flex items-center justify-between text-xs">
+<span class="font-medium text-on-surface-variant">Profile Readiness &amp; Optimization</span>
+<span class="font-bold text-primary">94% (Market Ready)</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-secondary to-on-tertiary-container h-full rounded-full transition-all duration-1000" style="width: 94%"></div>
+</div>
+<!-- Structured Badges -->
+<div class="grid grid-cols-2 gap-2 pt-2 text-xs">
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-surface-container flex flex-col">
+<span class="text-[11px] text-outline font-medium">ATS Optimization</span>
+<span class="font-bold text-primary text-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-emerald-600">check</span> 98 / 100 Score
+                    </span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-surface-container flex flex-col">
+<span class="text-[11px] text-outline font-medium">Mock Interview State</span>
+<span class="font-bold text-primary text-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-emerald-600">check</span> 2 Sessions Complete
+                    </span>
+</div>
+</div>
+</div>
+<!-- Tech Stacks in Profile -->
+<div class="pt-3 border-t border-surface-container-high">
+<span class="text-[11px] font-semibold uppercase tracking-wider text-secondary block mb-2">Supported Competencies:</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-surface-container text-primary">Kubernetes</span>
+<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-surface-container text-primary">Terraform</span>
+<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-surface-container text-primary">Python</span>
+<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-surface-container text-primary">AWS CI/CD</span>
+<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-surface-container text-primary">Docker</span>
+</div>
+</div>
+<!-- Live Status Pill -->
+<div class="mt-4 p-2.5 rounded-xl bg-surface-container-low/90 border border-surface-container flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-tertiary-container text-base">forum</span>
+<span class="text-on-surface-variant font-medium">Dedicated Advisor: <strong>Rachel D.</strong></span>
+</div>
+<span class="text-[11px] font-semibold text-primary">Next Check-in: Today</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. CAREER JOURNEY / INTERACTIVE PATHWAY SECTION -->
+<section class="py-20 bg-surface border-b border-surface-container-high/60" id="journey">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-12">
+<div class="text-center max-w-3xl mx-auto space-y-3">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-xs font-bold uppercase tracking-wider text-secondary">
+<span>Career Architecture</span>
+</div>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
+            Connecting IT Talent With Career Opportunities
+          </h2>
+<p class="text-base text-on-surface-variant">
+            An intentional, structured pathway engineered for US IT professionals—from initial evaluation through continuous growth.
+          </p>
+</div>
+<!-- 6-Step Horizontal Interactive Timeline / Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative">
+<!-- Step 1 -->
+<div class="journey-node group bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high shadow-sm hover:shadow-md hover:border-secondary transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="w-8 h-8 rounded-full bg-surface-container text-primary font-bold text-xs flex items-center justify-center">01</span>
+<span class="material-symbols-outlined text-secondary text-2xl group-hover:scale-110 transition-transform">how_to_reg</span>
+</div>
+<h3 class="font-bold text-lg text-primary mb-2">1. IT Professional Intake</h3>
+<p class="text-xs text-secondary font-semibold uppercase tracking-wider mb-2">Candidate Intake &amp; Skill Audit</p>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                We review your technical background, current visa or work authorization parameters, target compensation, and desired technical roles.
+              </p>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-low text-xs font-medium text-secondary flex items-center gap-1">
+<span>Outcome: Structured Candidate Profile</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="journey-node group bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high shadow-sm hover:shadow-md hover:border-secondary transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="w-8 h-8 rounded-full bg-surface-container text-primary font-bold text-xs flex items-center justify-center">02</span>
+<span class="material-symbols-outlined text-secondary text-2xl group-hover:scale-110 transition-transform">edit_document</span>
+</div>
+<h3 class="font-bold text-lg text-primary mb-2">2. Profile Enhancement</h3>
+<p class="text-xs text-secondary font-semibold uppercase tracking-wider mb-2">ATS &amp; Narrative Optimization</p>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                Transforming bullet points into high-impact architectural accomplishments engineered to pass automated ATS parsers and grab hiring managers' attention.
+              </p>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-low text-xs font-medium text-secondary flex items-center gap-1">
+<span>Outcome: High-converting US Resume</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="journey-node group bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high shadow-sm hover:shadow-md hover:border-secondary transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="w-8 h-8 rounded-full bg-surface-container text-primary font-bold text-xs flex items-center justify-center">03</span>
+<span class="material-symbols-outlined text-secondary text-2xl group-hover:scale-110 transition-transform">radar</span>
+</div>
+<h3 class="font-bold text-lg text-primary mb-2">3. Opportunity Matching</h3>
+<p class="text-xs text-secondary font-semibold uppercase tracking-wider mb-2">Targeted Market Positioning</p>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                Curating openings tailored to your tech stack across contract, contract-to-hire, and full-time US positions matching your real seniority level.
+              </p>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-low text-xs font-medium text-secondary flex items-center gap-1">
+<span>Outcome: Targeted Role Pipeline</span>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="journey-node group bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high shadow-sm hover:shadow-md hover:border-secondary transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="w-8 h-8 rounded-full bg-surface-container text-primary font-bold text-xs flex items-center justify-center">04</span>
+<span class="material-symbols-outlined text-secondary text-2xl group-hover:scale-110 transition-transform">contact_mail</span>
+</div>
+<h3 class="font-bold text-lg text-primary mb-2">4. Recruitment Connections</h3>
+<p class="text-xs text-secondary font-semibold uppercase tracking-wider mb-2">Prime Vendor &amp; Recruiter Reach</p>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                Assisting in marketing your profile to vetted recruiters, prime vendors, and implementation partners with transparent submission updates.
+              </p>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-low text-xs font-medium text-secondary flex items-center gap-1">
+<span>Outcome: Active Interview Submissions</span>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="journey-node group bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high shadow-sm hover:shadow-md hover:border-secondary transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="w-8 h-8 rounded-full bg-surface-container text-primary font-bold text-xs flex items-center justify-center">05</span>
+<span class="material-symbols-outlined text-secondary text-2xl group-hover:scale-110 transition-transform">record_voice_over</span>
+</div>
+<h3 class="font-bold text-lg text-primary mb-2">5. Interview Preparation</h3>
+<p class="text-xs text-secondary font-semibold uppercase tracking-wider mb-2">Technical &amp; Behavioral Coaching</p>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                1-on-1 mock interviews, system design scenario reviews, behavioral STAR-format coaching, and client-specific debrief sessions.
+              </p>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-low text-xs font-medium text-secondary flex items-center gap-1">
+<span>Outcome: Confidence Under Scrutiny</span>
+</div>
+</div>
+<!-- Step 6 -->
+<div class="journey-node group bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high shadow-sm hover:shadow-md hover:border-secondary transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary font-bold text-xs flex items-center justify-center">06</span>
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">trending_up</span>
+</div>
+<h3 class="font-bold text-lg text-primary mb-2">6. Career Growth</h3>
+<p class="text-xs text-secondary font-semibold uppercase tracking-wider mb-2">Offer Guidance &amp; Longevity Support</p>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                Rate and offer negotiation guidance, contract onboarding readiness, and long-term career planning for your ongoing trajectory.
+              </p>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-low text-xs font-medium text-secondary flex items-center gap-1">
+<span>Outcome: Sustainable Career Progression</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. REDESIGNED 8 SERVICE CARDS -->
+<section class="py-20 lg:py-24 bg-surface-container-low/70" id="services">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-3 max-w-2xl">
+<span class="text-xs font-bold uppercase tracking-wider text-secondary">Our Support Capabilities</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
+              Comprehensive IT Career Support Services
+            </h2>
+<p class="text-base text-on-surface-variant">
+              Practical, hands-on assistance structured around every stage of your job search and technical career progression.
+            </p>
+</div>
+<div class="shrink-0">
+<a class="inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-secondary transition-colors" data-path="submit-your-profile" href="#submit">
+<span>Request Custom Support</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="service-card group bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high/80 shadow-sm hover:shadow-lg hover:border-secondary-container transition-all flex flex-col justify-between relative overflow-hidden">
+<div class="space-y-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">description</span>
+</div>
+<div class="space-y-1.5">
+<span class="text-[11px] font-semibold text-secondary uppercase tracking-wider">Foundation</span>
+<h3 class="font-bold text-lg text-primary leading-snug">Resume Enhancement &amp; Optimization</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                  Structuring your technical experience for ATS compatibility, keyword precision, and clear recruiter readability without fluff.
+                </p>
+</div>
+</div>
+<div class="pt-5 mt-4 border-t border-surface-container-low flex items-center justify-between text-xs">
+<span class="font-semibold text-primary group-hover:text-secondary transition-colors">ATS &amp; Recruiter Ready</span>
+<span class="material-symbols-outlined text-sm text-secondary group-hover:translate-x-1 transition-transform">east</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="service-card group bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high/80 shadow-sm hover:shadow-lg hover:border-secondary-container transition-all flex flex-col justify-between relative overflow-hidden">
+<div class="space-y-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">campaign</span>
+</div>
+<div class="space-y-1.5">
+<span class="text-[11px] font-semibold text-secondary uppercase tracking-wider">Visibility</span>
+<h3 class="font-bold text-lg text-primary leading-snug">IT Candidate Profile Marketing</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                  Targeted outreach and profile positioning to connect your skills with relevant hiring managers, prime vendors, and recruiters.
+                </p>
+</div>
+</div>
+<div class="pt-5 mt-4 border-t border-surface-container-low flex items-center justify-between text-xs">
+<span class="font-semibold text-primary group-hover:text-secondary transition-colors">Proactive Outreach</span>
+<span class="material-symbols-outlined text-sm text-secondary group-hover:translate-x-1 transition-transform">east</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="service-card group bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high/80 shadow-sm hover:shadow-lg hover:border-secondary-container transition-all flex flex-col justify-between relative overflow-hidden">
+<div class="space-y-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">work_outline</span>
+</div>
+<div class="space-y-1.5">
+<span class="text-[11px] font-semibold text-secondary uppercase tracking-wider">Search Strategy</span>
+<h3 class="font-bold text-lg text-primary leading-snug">Job Search &amp; Opportunity Assistance</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                  Curated role identification, lead sourcing, and submission tracking tailored specifically to your tech stack and location preferences.
+                </p>
+</div>
+</div>
+<div class="pt-5 mt-4 border-t border-surface-container-low flex items-center justify-between text-xs">
+<span class="font-semibold text-primary group-hover:text-secondary transition-colors">Curated Leads</span>
+<span class="material-symbols-outlined text-sm text-secondary group-hover:translate-x-1 transition-transform">east</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="service-card group bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high/80 shadow-sm hover:shadow-lg hover:border-secondary-container transition-all flex flex-col justify-between relative overflow-hidden">
+<div class="space-y-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">record_voice_over</span>
+</div>
+<div class="space-y-1.5">
+<span class="text-[11px] font-semibold text-secondary uppercase tracking-wider">Coaching</span>
+<h3 class="font-bold text-lg text-primary leading-snug">Interview Preparation &amp; Support</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                  Structured mock sessions, technical Q&amp;A review, architecture defense, and communication coaching before key client rounds.
+                </p>
+</div>
+</div>
+<div class="pt-5 mt-4 border-t border-surface-container-low flex items-center justify-between text-xs">
+<span class="font-semibold text-primary group-hover:text-secondary transition-colors">Mock Rounds &amp; Debrief</span>
+<span class="material-symbols-outlined text-sm text-secondary group-hover:translate-x-1 transition-transform">east</span>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="service-card group bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high/80 shadow-sm hover:shadow-lg hover:border-secondary-container transition-all flex flex-col justify-between relative overflow-hidden">
+<div class="space-y-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">code</span>
+</div>
+<div class="space-y-1.5">
+<span class="text-[11px] font-semibold text-secondary uppercase tracking-wider">Skill Alignment</span>
+<h3 class="font-bold text-lg text-primary leading-snug">Technical Training &amp; Skill Development</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                  Focused guidance to bridge skill gaps and align with current US enterprise technology requirements, frameworks, and tools.
+                </p>
+</div>
+</div>
+<div class="pt-5 mt-4 border-t border-surface-container-low flex items-center justify-between text-xs">
+<span class="font-semibold text-primary group-hover:text-secondary transition-colors">Market-Ready Skills</span>
+<span class="material-symbols-outlined text-sm text-secondary group-hover:translate-x-1 transition-transform">east</span>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="service-card group bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high/80 shadow-sm hover:shadow-lg hover:border-secondary-container transition-all flex flex-col justify-between relative overflow-hidden">
+<div class="space-y-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">explore</span>
+</div>
+<div class="space-y-1.5">
+<span class="text-[11px] font-semibold text-secondary uppercase tracking-wider">Strategy</span>
+<h3 class="font-bold text-lg text-primary leading-snug">Career Guidance &amp; Consultation</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                  Honest 1-on-1 consultations to map out realistic role transitions, rate expectations, contract models, and timeline projections.
+                </p>
+</div>
+</div>
+<div class="pt-5 mt-4 border-t border-surface-container-low flex items-center justify-between text-xs">
+<span class="font-semibold text-primary group-hover:text-secondary transition-colors">Honest Consultation</span>
+<span class="material-symbols-outlined text-sm text-secondary group-hover:translate-x-1 transition-transform">east</span>
+</div>
+</div>
+<!-- Card 7 -->
+<div class="service-card group bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high/80 shadow-sm hover:shadow-lg hover:border-secondary-container transition-all flex flex-col justify-between relative overflow-hidden">
+<div class="space-y-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">hub</span>
+</div>
+<div class="space-y-1.5">
+<span class="text-[11px] font-semibold text-secondary uppercase tracking-wider">Consultants</span>
+<h3 class="font-bold text-lg text-primary leading-snug">IT Consultant &amp; Bench Marketing Support</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                  Dedicated marketing support for independent consultants seeking contract, Corp-to-Corp (C2C), and W2 project engagements.
+                </p>
+</div>
+</div>
+<div class="pt-5 mt-4 border-t border-surface-container-low flex items-center justify-between text-xs">
+<span class="font-semibold text-primary group-hover:text-secondary transition-colors">Contract &amp; C2C Support</span>
+<span class="material-symbols-outlined text-sm text-secondary group-hover:translate-x-1 transition-transform">east</span>
+</div>
+</div>
+<!-- Card 8 -->
+<div class="service-card group bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high/80 shadow-sm hover:shadow-lg hover:border-secondary-container transition-all flex flex-col justify-between relative overflow-hidden">
+<div class="space-y-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">assignment_turned_in</span>
+</div>
+<div class="space-y-1.5">
+<span class="text-[11px] font-semibold text-secondary uppercase tracking-wider">Coordination</span>
+<h3 class="font-bold text-lg text-primary leading-snug">Recruitment Process Assistance</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                  End-to-end coordination support from initial recruiter screening, rate negotiations, through onboarding documentation checklists.
+                </p>
+</div>
+</div>
+<div class="pt-5 mt-4 border-t border-surface-container-low flex items-center justify-between text-xs">
+<span class="font-semibold text-primary group-hover:text-secondary transition-colors">Offer Coordination</span>
+<span class="material-symbols-outlined text-sm text-secondary group-hover:translate-x-1 transition-transform">east</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. TECHNOLOGY UNIVERSE -->
+<section class="py-20 bg-surface border-b border-surface-container-high/60">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-10">
+<div class="max-w-3xl space-y-3">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-xs font-bold uppercase tracking-wider text-secondary">
+<span>Specialization Stacks</span>
+</div>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
+            Your Technology Skills Deserve the Right Visibility
+          </h2>
+<p class="text-base text-on-surface-variant">
+            We provide targeted market support across primary US enterprise engineering stacks (Supported focus areas, not confirmed openings).
+          </p>
+</div>
+<!-- Filter Tags -->
+<div class="flex flex-wrap items-center gap-2" id="tech-filters">
+<button class="tech-filter-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-primary text-on-primary transition-all active-filter" data-filter="all">All Disciplines</button>
+<button class="tech-filter-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-surface-container-low text-secondary hover:bg-surface-container transition-all" data-filter="engineering">Backend &amp; Full Stack</button>
+<button class="tech-filter-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-surface-container-low text-secondary hover:bg-surface-container transition-all" data-filter="cloud">Cloud &amp; DevOps</button>
+<button class="tech-filter-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-surface-container-low text-secondary hover:bg-surface-container transition-all" data-filter="data">Data &amp; Analysis</button>
+</div>
+<!-- Interactive Tech Universe Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3.5" id="tech-grid">
+<div class="tech-pill bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container-high hover:border-on-tertiary-container shadow-sm hover:shadow-md transition-all flex items-center gap-2.5" data-category="engineering">
+<span class="w-2.5 h-2.5 rounded-full bg-amber-600 shrink-0"></span>
+<div>
+<p class="font-bold text-xs text-primary leading-tight">Java</p>
+<p class="text-[10px] text-outline">Spring Boot, Microservices</p>
+</div>
+</div>
+<div class="tech-pill bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container-high hover:border-on-tertiary-container shadow-sm hover:shadow-md transition-all flex items-center gap-2.5" data-category="engineering">
+<span class="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0"></span>
+<div>
+<p class="font-bold text-xs text-primary leading-tight">.NET / C#</p>
+<p class="text-[10px] text-outline">ASP.NET Core, Azure</p>
+</div>
+</div>
+<div class="tech-pill bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container-high hover:border-on-tertiary-container shadow-sm hover:shadow-md transition-all flex items-center gap-2.5" data-category="engineering">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span>
+<div>
+<p class="font-bold text-xs text-primary leading-tight">Python</p>
+<p class="text-[10px] text-outline">FastAPI, Django, AI</p>
+</div>
+</div>
+<div class="tech-pill bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container-high hover:border-on-tertiary-container shadow-sm hover:shadow-md transition-all flex items-center gap-2.5" data-category="engineering">
+<span class="w-2.5 h-2.5 rounded-full bg-cyan-600 shrink-0"></span>
+<div>
+<p class="font-bold text-xs text-primary leading-tight">React &amp; Next</p>
+<p class="text-[10px] text-outline">Redux, TypeScript</p>
+</div>
+</div>
+<div class="tech-pill bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container-high hover:border-on-tertiary-container shadow-sm hover:shadow-md transition-all flex items-center gap-2.5" data-category="engineering">
+<span class="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0"></span>
+<div>
+<p class="font-bold text-xs text-primary leading-tight">Angular</p>
+<p class="text-[10px] text-outline">RxJS, Enterprise UI</p>
+</div>
+</div>
+<div class="tech-pill bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container-high hover:border-on-tertiary-container shadow-sm hover:shadow-md transition-all flex items-center gap-2.5" data-category="engineering">
+<span class="w-2.5 h-2.5 rounded-full bg-green-600 shrink-0"></span>
+<div>
+<p class="font-bold text-xs text-primary leading-tight">Node.js</p>
+<p class="text-[10px] text-outline">Express, NestJS</p>
+</div>
+</div>
+<div class="tech-pill bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container-high hover:border-on-tertiary-container shadow-sm hover:shadow-md transition-all flex items-center gap-2.5" data-category="cloud">
+<span class="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0"></span>
+<div>
+<p class="font-bold text-xs text-primary leading-tight">AWS Cloud</p>
+<p class="text-[10px] text-outline">ECS, Lambda, EKS</p>
+</div>
+</div>
+<div class="tech-pill bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container-high hover:border-on-tertiary-container shadow-sm hover:shadow-md transition-all flex items-center gap-2.5" data-category="cloud">
+<span class="w-2.5 h-2.5 rounded-full bg-sky-600 shrink-0"></span>
+<div>
+<p class="font-bold text-xs text-primary leading-tight">Azure Cloud</p>
+<p class="text-[10px] text-outline">App Services, AKS</p>
+</div>
+</div>
+<div class="tech-pill bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container-high hover:border-on-tertiary-container shadow-sm hover:shadow-md transition-all flex items-center gap-2.5" data-category="cloud">
+<span class="w-2.5 h-2.5 rounded-full bg-indigo-600 shrink-0"></span>
+<div>
+<p class="font-bold text-xs text-primary leading-tight">DevOps &amp; SRE</p>
+<p class="text-[10px] text-outline">Terraform, Docker</p>
+</div>
+</div>
+<div class="tech-pill bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container-high hover:border-on-tertiary-container shadow-sm hover:shadow-md transition-all flex items-center gap-2.5" data-category="data">
+<span class="w-2.5 h-2.5 rounded-full bg-teal-600 shrink-0"></span>
+<div>
+<p class="font-bold text-xs text-primary leading-tight">Data Engineering</p>
+<p class="text-[10px] text-outline">Spark, Snowflake, dbt</p>
+</div>
+</div>
+<div class="tech-pill bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container-high hover:border-on-tertiary-container shadow-sm hover:shadow-md transition-all flex items-center gap-2.5" data-category="data">
+<span class="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0"></span>
+<div>
+<p class="font-bold text-xs text-primary leading-tight">Salesforce</p>
+<p class="text-[10px] text-outline">Apex, LWC, Admin</p>
+</div>
+</div>
+<div class="tech-pill bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container-high hover:border-on-tertiary-container shadow-sm hover:shadow-md transition-all flex items-center gap-2.5" data-category="data">
+<span class="w-2.5 h-2.5 rounded-full bg-purple-600 shrink-0"></span>
+<div>
+<p class="font-bold text-xs text-primary leading-tight">Business Analysts</p>
+<p class="text-[10px] text-outline">BRD, Agile, Stories</p>
+</div>
+</div>
+<div class="tech-pill bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container-high hover:border-on-tertiary-container shadow-sm hover:shadow-md transition-all flex items-center gap-2.5" data-category="engineering">
+<span class="w-2.5 h-2.5 rounded-full bg-pink-600 shrink-0"></span>
+<div>
+<p class="font-bold text-xs text-primary leading-tight">QA Automation</p>
+<p class="text-[10px] text-outline">Selenium, Playwright</p>
+</div>
+</div>
+<div class="tech-pill bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container-high hover:border-on-tertiary-container shadow-sm hover:shadow-md transition-all flex items-center gap-2.5" data-category="data">
+<span class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
+<div>
+<p class="font-bold text-xs text-primary leading-tight">SQL &amp; BI</p>
+<p class="text-[10px] text-outline">Postgres, Power BI</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. WHY CHOOSE US (6 PILLARS) -->
+<section class="py-20 lg:py-24 bg-surface-container-low/50">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-12">
+<div class="text-center max-w-2xl mx-auto space-y-3">
+<span class="text-xs font-bold uppercase tracking-wider text-secondary">Our Foundation</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
+            More Than a Resume. Support for Your Career Journey.
+          </h2>
+<p class="text-base text-on-surface-variant">
+            Why independent professionals partner with our dedicated career advisory team.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Pillar 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high shadow-sm hover:shadow-md transition-all space-y-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">person_pin</span>
+</div>
+<h3 class="font-bold text-lg text-primary">Personalized Candidate Support</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+              You collaborate directly with a committed freelance support partner. No automated ticket queues or one-size-fits-all generic email blasts.
+            </p>
+</div>
+<!-- Pillar 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high shadow-sm hover:shadow-md transition-all space-y-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">document_scanner</span>
+</div>
+<h3 class="font-bold text-lg text-primary">Professional Resume Enhancement</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+              We rework your technical narrative into concise, metric-driven achievements that pass recruiter screeners and hiring team scrutiny.
+            </p>
+</div>
+<!-- Pillar 3 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high shadow-sm hover:shadow-md transition-all space-y-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">share</span>
+</div>
+<h3 class="font-bold text-lg text-primary">Candidate Profile Marketing</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+              We proactively promote your profile to targeted agency contacts, direct recruiters, and project vendors actively filling technical needs.
+            </p>
+</div>
+<!-- Pillar 4 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high shadow-sm hover:shadow-md transition-all space-y-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">psychology</span>
+</div>
+<h3 class="font-bold text-lg text-primary">Interview Preparation</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+              Conduct focused 1-on-1 practice calls, review anticipated system design challenges, and articulate your technical scope with clarity.
+            </p>
+</div>
+<!-- Pillar 5 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high shadow-sm hover:shadow-md transition-all space-y-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">compass_calibration</span>
+</div>
+<h3 class="font-bold text-lg text-primary">Career Guidance</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+              Honest counsel on rate realities, C2C vs W2 setups, tech stack transitions, and actionable strategies for long-term US career progression.
+            </p>
+</div>
+<!-- Pillar 6 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 border border-surface-container-high shadow-sm hover:shadow-md transition-all space-y-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">visibility</span>
+</div>
+<h3 class="font-bold text-lg text-primary">Transparent Communication</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+              No false promises or guaranteed placements. Only transparent feedback, honest timeline management, and straightforward support.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. HOW IT WORKS (5-STEP PROCESS) -->
+<section class="py-20 lg:py-24 bg-surface border-b border-surface-container-high/60" id="how-it-works">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-12">
+<div class="text-center max-w-2xl mx-auto space-y-3">
+<span class="text-xs font-bold uppercase tracking-wider text-secondary">The Process</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">How It Works</h2>
+<p class="text-base text-on-surface-variant">
+            A clean five-step workflow designed to get your profile market-ready without unnecessary friction.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-5 gap-4 relative">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-5 border border-surface-container-high shadow-sm relative space-y-3 flex flex-col justify-between">
+<div class="space-y-3">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary font-bold text-xs flex items-center justify-center">1</div>
+<h3 class="font-bold text-base text-primary">Submit Your Profile</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                Share your current resume, target technical roles, and work authorization preferences.
+              </p>
+</div>
+<div class="text-[11px] font-semibold text-secondary pt-2 border-t border-surface-container">Initial Intake</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-5 border border-surface-container-high shadow-sm relative space-y-3 flex flex-col justify-between">
+<div class="space-y-3">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary font-bold text-xs flex items-center justify-center">2</div>
+<h3 class="font-bold text-base text-primary">We Review Your Background</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                Our team evaluates your technical stack, experience depth, and market positioning.
+              </p>
+</div>
+<div class="text-[11px] font-semibold text-secondary pt-2 border-t border-surface-container">Skill Audit</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest rounded-2xl p-5 border border-surface-container-high shadow-sm relative space-y-3 flex flex-col justify-between">
+<div class="space-y-3">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary font-bold text-xs flex items-center justify-center">3</div>
+<h3 class="font-bold text-base text-primary">Discuss Your Requirements</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                We align 1-on-1 to discuss career goals, rate targets, and a customized support plan.
+              </p>
+</div>
+<div class="text-[11px] font-semibold text-secondary pt-2 border-t border-surface-container">1-on-1 Alignment</div>
+</div>
+<!-- Step 4 -->
+<div class="bg-surface-container-lowest rounded-2xl p-5 border border-surface-container-high shadow-sm relative space-y-3 flex flex-col justify-between">
+<div class="space-y-3">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary font-bold text-xs flex items-center justify-center">4</div>
+<h3 class="font-bold text-base text-primary">Receive Relevant Support</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                Resume enhancement, active profile marketing, and targeted mock interview coaching begin.
+              </p>
+</div>
+<div class="text-[11px] font-semibold text-secondary pt-2 border-t border-surface-container">Active Execution</div>
+</div>
+<!-- Step 5 -->
+<div class="bg-surface-container-lowest rounded-2xl p-5 border border-surface-container-high shadow-sm relative space-y-3 flex flex-col justify-between">
+<div class="space-y-3">
+<div class="w-8 h-8 rounded-full bg-on-tertiary-container text-on-primary font-bold text-xs flex items-center justify-center">5</div>
+<h3 class="font-bold text-base text-primary">Continue Career Journey</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                Ongoing guidance, interview debriefs, and contract transition support throughout your search.
+              </p>
+</div>
+<div class="text-[11px] font-semibold text-on-tertiary-container pt-2 border-t border-surface-container">Ongoing Growth</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. FREQUENTLY ASKED QUESTIONS (ACCORDION) -->
+<section class="py-20 lg:py-24 bg-surface-container-low/40" id="faq">
+<div class="max-w-4xl mx-auto px-6 lg:px-12 space-y-10">
+<div class="text-center space-y-3">
+<span class="text-xs font-bold uppercase tracking-wider text-secondary">Candidate Transparency</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">Frequently Asked Questions</h2>
+<p class="text-sm sm:text-base text-on-surface-variant">
+            Clear, honest answers about our freelance advisory model, candidate data, and working relationship.
+          </p>
+</div>
+<div class="space-y-3" id="faq-container">
+<!-- Q1 -->
+<div class="faq-item bg-surface-container-lowest rounded-2xl border border-surface-container-high overflow-hidden shadow-sm transition-colors">
+<button aria-expanded="true" class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-primary text-base" type="button">
+<span>Are you an employer or a traditional staffing agency?</span>
+<span class="material-symbols-outlined text-secondary transform transition-transform duration-200 rotate-180">expand_more</span>
+</button>
+<div class="faq-body px-6 pb-5 text-sm text-on-surface-variant leading-relaxed">
+              No. We are an independent freelance IT career support and advisory team. We do not directly hire or employ candidates, nor do we operate as a corporate staffing firm. We work as dedicated advisors directly with you to enhance your resume, prepare you for client interviews, and market your profile to relevant industry opportunities.
+            </div>
+</div>
+<!-- Q2 -->
+<div class="faq-item bg-surface-container-lowest rounded-2xl border border-surface-container-high overflow-hidden shadow-sm transition-colors">
+<button aria-expanded="false" class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-primary text-base" type="button">
+<span>How does your pricing and engagement work?</span>
+<span class="material-symbols-outlined text-secondary transform transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-body hidden px-6 pb-5 text-sm text-on-surface-variant leading-relaxed">
+              Every candidate requires a distinct level of support. We tailor our engagement packages based solely on what you need—whether that is a one-time resume overhaul, ongoing profile marketing, or full technical interview preparation. All scope and terms are explicitly laid out during our initial 1-on-1 consultation before any work starts.
+            </div>
+</div>
+<!-- Q3 -->
+<div class="faq-item bg-surface-container-lowest rounded-2xl border border-surface-container-high overflow-hidden shadow-sm transition-colors">
+<button aria-expanded="false" class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-primary text-base" type="button">
+<span>How is my resume and personal data handled?</span>
+<span class="material-symbols-outlined text-secondary transform transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-body hidden px-6 pb-5 text-sm text-on-surface-variant leading-relaxed">
+              We treat your information with total confidentiality. Your personal details, contact data, and career history are never published to public job boards or shared without your direct authorization and knowledge for a specific role or contact.
+            </div>
+</div>
+<!-- Q4 -->
+<div class="faq-item bg-surface-container-lowest rounded-2xl border border-surface-container-high overflow-hidden shadow-sm transition-colors">
+<button aria-expanded="false" class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-primary text-base" type="button">
+<span>Do you guarantee job placement?</span>
+<span class="material-symbols-outlined text-secondary transform transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-body hidden px-6 pb-5 text-sm text-on-surface-variant leading-relaxed">
+              No, and we advise caution regarding anyone who does. Final hiring decisions rest entirely with end clients and hiring managers. What we do guarantee is professional, dedicated, high-caliber career support to present your qualifications with the greatest possible impact.
+            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. PREMIUM CANDIDATE INQUIRY CTA -->
+<section class="py-20 lg:py-24 bg-primary text-on-primary relative overflow-hidden" id="submit">
+<!-- Glow Gradients -->
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-on-tertiary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-secondary/30 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-5xl mx-auto px-6 lg:px-12 text-center space-y-8 relative z-10">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-xs font-semibold tracking-wider uppercase border border-white/10">
+<span class="material-symbols-outlined text-sm text-on-tertiary-container">stars</span>
+<span>Confidential Candidate Intake</span>
+</div>
+<h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-tight">
+          Ready to Take the Next Step in Your IT Career?
+        </h2>
+<p class="text-base sm:text-lg text-primary-fixed max-w-2xl mx-auto leading-relaxed">
+          Share your professional profile with us and explore personalized support for your career journey. Let's build a clear roadmap together.
+        </p>
+<!-- CTA Buttons -->
+<div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+<a class="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-on-tertiary-container text-white font-bold text-sm shadow-lg hover:bg-secondary-container hover:text-primary transition-all" data-path="submit-your-profile" href="#submit">
+<span>Submit Your Profile</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">send</span>
+</a>
+<a class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 transition-all" data-path="contact-us" href="#">
+            Talk to Our Team
+          </a>
+</div>
+<div class="pt-4 flex flex-wrap justify-center items-center gap-6 text-xs text-primary-fixed/70">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-xs">lock</span> 100% Confidential Review</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-xs">schedule</span> Response within 24–48 Business Hours</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-xs">verified</span> No Spam or Hidden Obligations</span>
+</div>
+</div>
+</section>
+</main>
+<!-- FOOTER -->
+<footer class="w-full bg-primary-container text-on-primary py-16 border-t border-primary/40">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+<!-- Brand & Mission -->
+<div class="space-y-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-on-tertiary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-sm">hub</span>
+</div>
+<h3 class="font-bold text-base text-on-primary">Independent IT Career Support</h3>
+</div>
+<p class="text-xs text-on-primary-container leading-relaxed">
+          An independent freelance IT career support and recruitment assistance team serving US IT candidates. We provide direct career guidance and profile marketing—we are not a software vendor, direct employer, or placement agency.
+        </p>
+</div>
+<!-- Services Links -->
+<div class="space-y-3">
+<h4 class="font-semibold text-sm text-on-primary">Core Services</h4>
+<ul class="space-y-2 text-xs text-on-primary-container">
+<li><a class="hover:text-on-primary transition-colors" data-path="our-services" href="#services">Resume Enhancement</a></li>
+<li><a class="hover:text-on-primary transition-colors" data-path="our-services" href="#services">Profile Marketing Support</a></li>
+<li><a class="hover:text-on-primary transition-colors" data-path="our-services" href="#services">Mock Technical Interviews</a></li>
+<li><a class="hover:text-on-primary transition-colors" data-path="our-services" href="#services">IT Consultant &amp; C2C Marketing</a></li>
+<li><a class="hover:text-on-primary transition-colors" data-path="submit-your-profile" href="#submit">Submit Your Profile</a></li>
+</ul>
+</div>
+<!-- Contact & Channels -->
+<div class="space-y-3">
+<h4 class="font-semibold text-sm text-on-primary">Direct Contact</h4>
+<ul class="space-y-2 text-xs text-on-primary-container">
+<li><a class="hover:text-on-primary transition-colors" data-path="contact-us" href="#">Contact Our Advisory Team</a></li>
+<li><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Direct WhatsApp Support</span></li>
+<li><span>Operating Hours: Mon–Fri, 9:00 AM – 6:00 PM EST</span></li>
+<li><span>Focus: Nationwide US IT Market</span></li>
+</ul>
+</div>
+<!-- Legal & Disclaimers -->
+<div class="space-y-3">
+<h4 class="font-semibold text-sm text-on-primary">Legal &amp; Transparency</h4>
+<ul class="space-y-2 text-xs text-on-primary-container">
+<li><a class="hover:text-on-primary transition-colors" data-path="privacy-policy" href="#">Candidate Privacy Policy</a></li>
+<li><a class="hover:text-on-primary transition-colors" data-path="terms" href="#">Terms of Service</a></li>
+<li><span class="text-[11px] leading-tight block text-outline-variant">Hiring decisions belong solely to hiring companies. We do not provide job placement guarantees.</span></li>
+</ul>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="max-w-7xl mx-auto px-6 lg:px-12 mt-12 pt-6 border-t border-on-primary-container/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-primary-container">
+<span>© 2025 Independent IT Career Support. All rights reserved.</span>
+<span>Independent US IT Candidate Advisory Team</span>
+</div>
+</footer>
+<!-- FLOATING CHAT / WHATSAPP ACTION -->
+<a aria-label="Chat With Our Team" class="group fixed bottom-6 right-6 z-50 flex items-center gap-2" data-path="contact-us" href="#">
+<span class="hidden sm:inline-block px-3.5 py-1.5 rounded-xl bg-primary-container text-on-primary font-semibold text-xs shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-on-primary-container/30">
+      Chat With Our Team
+    </span>
+<div class="w-13 h-13 w-12 h-12 rounded-full bg-on-tertiary-container text-on-primary flex items-center justify-center shadow-xl hover:scale-105 hover:bg-tertiary-container transition-all">
+<span class="material-symbols-outlined text-[24px]">forum</span>
+</div>
+</a>
+<!-- INTERACTIVE SCRIPTS -->
+<script>
+    // 1. Mobile Menu Drawer
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // 2. FAQ Accordion Interaction
+    document.querySelectorAll('.faq-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const isExpanded = button.getAttribute('aria-expanded') === 'true';
+        const body = button.nextElementSibling;
+        const icon = button.querySelector('.material-symbols-outlined');
+
+        // Close other FAQs
+        document.querySelectorAll('.faq-btn').forEach(otherBtn => {
+          if (otherBtn !== button) {
+            otherBtn.setAttribute('aria-expanded', 'false');
+            otherBtn.nextElementSibling.classList.add('hidden');
+            const otherIcon = otherBtn.querySelector('.material-symbols-outlined');
+            if (otherIcon) otherIcon.classList.remove('rotate-180');
+          }
+        });
+
+        // Toggle current
+        button.setAttribute('aria-expanded', String(!isExpanded));
+        if (isExpanded) {
+          body.classList.add('hidden');
+          icon.classList.remove('rotate-180');
+        } else {
+          body.classList.remove('hidden');
+          icon.classList.add('rotate-180');
+        }
+      });
+    });
+
+    // 3. Tech Stack Filtering
+    const filterButtons = document.querySelectorAll('.tech-filter-btn');
+    const techPills = document.querySelectorAll('.tech-pill');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary');
+          b.classList.add('bg-surface-container-low', 'text-secondary');
+        });
+        btn.classList.add('bg-primary', 'text-on-primary');
+        btn.classList.remove('bg-surface-container-low', 'text-secondary');
+
+        const filter = btn.getAttribute('data-filter');
+        techPills.forEach(pill => {
+          const category = pill.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            pill.style.display = 'flex';
+          } else {
+            pill.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body></html>

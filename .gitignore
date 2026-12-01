@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables (never commit real secrets)
+.env
+.env.*
+!.env.example
+client/.env
+client/.env.*
+!client/.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Private resume files & uploads
+uploads/
+server/uploads/
+resumes/
+server/resumes/
+*.pdf
+*.doc
+*.docx
+
+# Private keys, certificates & secret files
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*credentials*.json
+*service-account*.json
+
+# Build outputs
+dist/
+client/dist/
+build/
+
+# Logs, temporary files & OS artifacts
+logs/
+*.log
+npm-debug.log*
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+coverage/

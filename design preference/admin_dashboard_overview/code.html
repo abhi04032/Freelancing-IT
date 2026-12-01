@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"background":"#f8f9ff","surface-bright":"#f8f9ff","on-error-container":"#93000a","on-secondary-fixed":"#001d32","on-secondary":"#ffffff","inverse-primary":"#b0c9e8","surface-dim":"#c5dcfb","primary":"#00152a","on-surface-variant":"#43474d","on-tertiary-fixed":"#001b3f","on-surface":"#021d33","secondary-container":"#bddeff","surface-container-low":"#eef4ff","surface-tint":"#49607c","on-primary":"#ffffff","surface-container-high":"#dae9ff","tertiary-fixed-dim":"#abc7ff","tertiary-container":"#002857","surface-container":"#e4efff","on-primary-container":"#7a92b0","primary-fixed-dim":"#b0c9e8","surface":"#f8f9ff","secondary-fixed-dim":"#a9caeb","tertiary-fixed":"#d7e3ff","on-tertiary":"#ffffff","error-container":"#ffdad6","secondary":"#41617e","error":"#ba1a1a","on-primary-fixed":"#011d35","surface-variant":"#d0e4ff","outline":"#74777e","inverse-surface":"#1a324a","on-tertiary-container":"#438ffd","on-primary-fixed-variant":"#314863","on-secondary-fixed-variant":"#284a65","on-background":"#021d33","surface-container-lowest":"#ffffff","on-tertiary-fixed-variant":"#00458e","primary-fixed":"#d1e4ff","surface-container-highest":"#d0e4ff","primary-container":"#102a43","on-error":"#ffffff","inverse-on-surface":"#e9f1ff","outline-variant":"#c3c6ce","secondary-fixed":"#cde5ff","tertiary":"#001432","on-secondary-container":"#42627f"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-lg":"1.5rem","space-xl":"2.5rem","space-md":"1rem","gutter":"1.5rem","margin":"1.5rem","space-sm":"0.5rem","space-xs":"0.25rem"},"fontFamily":{"title-md":["Inter"],"label-lg":["Inter"],"body-sm":["Inter"],"body-md":["Inter"],"display-lg":["Inter"],"headline-md":["Inter"],"headline-lg-mobile":["Inter"],"label-md":["Inter"],"label-sm":["Inter"],"headline-sm":["Inter"],"body-lg":["Inter"],"display-lg-mobile":["Inter"],"headline-lg":["Inter"]},"fontSize":{"title-md":["18px",{"lineHeight":"26px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.015em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.03em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.005em","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-primary-container text-on-primary z-50 flex flex-col justify-between py-space-lg"><div class="px-space-lg"><div class="flex items-center gap-space-sm mb-space-sm"><img alt="Independent IT Career Support Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrC86iOdbbljKRv-1Uqp-qAWLv_jjx8tsAWZScJ5eiwujua6xD3XDRfDyreQ8GbcJuZWiPaU1spnGtwS6BA1neTnCQTIL0NXwcU5wxFE7fAkguRR8kvjq62yHzIU3CMcN_We3vE45e6tlA5hlqcEM5BmZ0Mi88XlDI976OegzzXLJ4TBc8ScgJuYOuCAQ8o-4MhKjBCIVMRPt1ZfvG43pZrDizj7t3DuFdp8V46pFqa25A"/><span class="font-title-md text-title-md text-on-primary tracking-tight">IT Career Support</span></div><div class="mb-space-xl"><span class="inline-block px-space-sm py-space-xs rounded bg-primary text-primary-fixed font-label-sm text-label-sm uppercase tracking-wider">Admin Portal</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary text-on-primary font-semibold"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg transition-colors bg-primary text-on-primary font-semibold" data-path="dashboard-overview" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard Overview</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-primary-fixed hover:bg-primary hover:text-on-primary transition-colors" data-path="candidate-management" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Candidate Management</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-primary-fixed hover:bg-primary hover:text-on-primary transition-colors" data-path="inquiry-management" href="#"><span class="material-symbols-outlined text-[20px]">mail</span><span>Inquiry Management</span></a></nav></div><div class="px-space-lg"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-primary-fixed hover:bg-primary hover:text-on-primary transition-colors" data-path="sign-out" href="#"><span class="material-symbols-outlined text-[20px]">logout</span><span>Sign Out</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40"><div class="h-16 w-full px-8 flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-sm bg-surface-container-low rounded-lg px-space-md py-space-sm w-full max-w-md"><span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span><input class="bg-transparent w-full font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none" placeholder="Search candidates, inquiries, or roles..." type="search"/></div><div class="flex items-center gap-space-lg"><button aria-label="Notifications" class="relative p-space-xs rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="flex items-center gap-space-sm"><span class="font-label-lg text-label-lg text-on-surface hidden sm:inline">Admin</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen w-full px-8"><div class="flex flex-col w-full gap-space-xl pb-space-xl">
+<!-- Executive Summary Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md pt-space-lg">
+<div>
+<div class="flex items-center gap-space-sm mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">01 / Executive Briefing</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">US IT Recruitment Operations</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Operations &amp; Pipeline Overview</h1>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-on-surface font-label-lg text-label-lg shadow-sm hover:bg-surface-container-low transition-colors" onclick="resetAllFilters()" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+<span>Reset Views</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-label-lg text-label-lg shadow-sm hover:bg-primary-container transition-colors" onclick="openQuickModal('Export Pipeline Report', 'Your CSV export of 142 active candidates and 38 open inquiries is ready for secure download.')" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Report</span>
+</button>
+</div>
+</div>
+<!-- 1. OVERVIEW METRICS ROW (5 clean KPI cards) -->
+<section aria-label="Overview Metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- KPI 1: Total Candidates -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[22px]">group</span>
+</div>
+<span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-secondary font-label-sm text-label-sm">+12.4%</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-space-xs">Total Candidates</p>
+<div class="flex items-end justify-between gap-space-sm">
+<span class="font-display-lg text-display-lg text-on-surface">142</span>
+<svg aria-hidden="true" class="w-16 h-8 text-secondary" fill="none" viewbox="0 0 64 32">
+<path d="M2 26L14 20L26 22L38 12L50 14L62 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- KPI 2: Total Inquiries -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[22px]">mail</span>
+</div>
+<span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-secondary font-label-sm text-label-sm">+8.1%</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-space-xs">Total Inquiries</p>
+<div class="flex items-end justify-between gap-space-sm">
+<span class="font-display-lg text-display-lg text-on-surface">38</span>
+<svg aria-hidden="true" class="w-16 h-8 text-primary-container" fill="none" viewbox="0 0 64 32">
+<rect fill="currentColor" height="12" opacity="0.3" rx="2" width="8" x="4" y="18"></rect>
+<rect fill="currentColor" height="16" opacity="0.5" rx="2" width="8" x="16" y="14"></rect>
+<rect fill="currentColor" height="14" opacity="0.6" rx="2" width="8" x="28" y="16"></rect>
+<rect fill="currentColor" height="22" opacity="0.8" rx="2" width="8" x="40" y="8"></rect>
+<rect fill="currentColor" height="26" rx="2" width="8" x="52" y="4"></rect>
+</svg>
+</div>
+</div>
+</div>
+<!-- KPI 3: New Inquiries -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[22px]">mark_email_unread</span>
+</div>
+<span class="px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">Action Needed</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-space-xs">New Inquiries</p>
+<div class="flex items-end justify-between gap-space-sm">
+<span class="font-display-lg text-display-lg text-on-surface">9</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Last 24h</span>
+</div>
+</div>
+</div>
+<!-- KPI 4: Under Review -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[22px]">manage_search</span>
+</div>
+<span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">68% SLA</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-space-xs">Under Review</p>
+<div class="flex items-end justify-between gap-space-sm">
+<span class="font-display-lg text-display-lg text-on-surface">24</span>
+<div class="w-16 h-2 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 68%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- KPI 5: Assistance in Progress -->
+<div class="bg-primary text-on-primary rounded-xl p-space-lg shadow-md hover:shadow-lg transition-all flex flex-col justify-between gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined text-[22px]">handshake</span>
+</div>
+<span class="px-space-sm py-space-xs rounded-full bg-primary-container text-primary-fixed font-label-sm text-label-sm">Active</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary-fixed mb-space-xs">Assistance in Progress</p>
+<div class="flex items-end justify-between gap-space-sm">
+<span class="font-display-lg text-display-lg text-on-primary">19</span>
+<span class="font-body-sm text-body-sm text-primary-fixed">4 interviews today</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. RECENT CANDIDATE SUBMISSIONS TABLE -->
+<section aria-label="Recent Candidate Submissions" class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-lg">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">02 / Talent Pipeline</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-space-xs">Recent Candidate Submissions</h2>
+</div>
+<!-- Search & Status Filter Pills -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md">
+<div class="flex items-center gap-space-sm bg-surface-container-low rounded-lg px-space-md py-space-sm min-w-0 sm:w-64">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+<input class="bg-transparent w-full font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none" id="candidateSearch" oninput="filterCandidates()" placeholder="Search name, tech, email..." type="search"/>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs" id="candidateFilterPills">
+<button class="candidate-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-primary text-on-primary transition-colors" data-status="All" onclick="setCandidateStatus('All', this)" type="button">All</button>
+<button class="candidate-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-status="New" onclick="setCandidateStatus('New', this)" type="button">New</button>
+<button class="candidate-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-status="Under Review" onclick="setCandidateStatus('Under Review', this)" type="button">Under Review</button>
+<button class="candidate-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-status="Contacted" onclick="setCandidateStatus('Contacted', this)" type="button">Contacted</button>
+<button class="candidate-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-status="Assistance in Progress" onclick="setCandidateStatus('Assistance in Progress', this)" type="button">Assistance in Progress</button>
+<button class="candidate-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-status="Closed" onclick="setCandidateStatus('Closed', this)" type="button">Closed</button>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+<th class="py-space-sm px-space-md rounded-l-lg">Name</th>
+<th class="py-space-sm px-space-md">Email &amp; Phone</th>
+<th class="py-space-sm px-space-md">Primary Technology</th>
+<th class="py-space-sm px-space-md">Experience</th>
+<th class="py-space-sm px-space-md">Resume Access</th>
+<th class="py-space-sm px-space-md">Submission Date</th>
+<th class="py-space-sm px-space-md">Status</th>
+<th class="py-space-sm px-space-md rounded-r-lg text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface" id="candidateTableBody">
+<!-- Row 1 -->
+<tr class="candidate-row hover:bg-surface-container-low/60 transition-colors" data-search="marcus vance marcus.vance@cloudmail.com +1 (512) 489-2310 aws cloud architect" data-status="New">
+<td class="py-space-md px-space-md font-label-lg text-label-lg text-on-surface">Marcus Vance</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface">marcus.vance@cloudmail.com</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm">+1 (512) 489-2310</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-block px-space-sm py-space-xs rounded bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">AWS / Kubernetes</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface">9 Years</td>
+<td class="py-space-md px-space-md">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container text-on-surface hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-colors" onclick="openQuickModal('Secure Resume Access', 'Downloading encrypted PDF: Marcus_Vance_AWS_Architect_2025.pdf (SHA-256 verified).')" type="button">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>View / Download PDF</span>
+</button>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">May 14, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">New</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container-low text-primary hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-colors" onclick="openQuickModal('Candidate Notes: Marcus Vance', 'Strong multi-region AWS &amp; Terraform background. Seeking Austin TX or remote W2/C2C contract. Follow-up scheduled for tomorrow 10:00 AM CST.')" type="button">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>View Notes / Follow-up</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="candidate-row hover:bg-surface-container-low/60 transition-colors" data-search="elena rostova e.rostova@secops.io +1 (415) 892-0041 cybersecurity soc" data-status="Under Review">
+<td class="py-space-md px-space-md font-label-lg text-label-lg text-on-surface">Elena Rostova</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface">e.rostova@secops.io</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm">+1 (415) 892-0041</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-block px-space-sm py-space-xs rounded bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">Cybersecurity / SIEM</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface">7 Years</td>
+<td class="py-space-md px-space-md">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container text-on-surface hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-colors" onclick="openQuickModal('Secure Resume Access', 'Downloading encrypted PDF: Elena_Rostova_CISSP_Resume.pdf (SHA-256 verified).')" type="button">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>View / Download PDF</span>
+</button>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">May 13, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">Under Review</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container-low text-primary hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-colors" onclick="openQuickModal('Candidate Notes: Elena Rostova', 'CISSP certified. Reviewing alignment with 2 financial sector SOC Lead openings in San Francisco &amp; NYC.')" type="button">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>View Notes / Follow-up</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="candidate-row hover:bg-surface-container-low/60 transition-colors" data-search="devon brooks devon.brooks@datastack.dev +1 (312) 774-9182 python snowflake data engineer" data-status="Assistance in Progress">
+<td class="py-space-md px-space-md font-label-lg text-label-lg text-on-surface">Devon Brooks</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface">devon.brooks@datastack.dev</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm">+1 (312) 774-9182</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-block px-space-sm py-space-xs rounded bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">Python / Snowflake</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface">6 Years</td>
+<td class="py-space-md px-space-md">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container text-on-surface hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-colors" onclick="openQuickModal('Secure Resume Access', 'Downloading encrypted PDF: Devon_Brooks_DataEng_2025.pdf (SHA-256 verified).')" type="button">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>View / Download PDF</span>
+</button>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">May 12, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-space-sm py-space-xs rounded-full bg-primary text-on-primary font-label-md text-label-md">Assistance in Progress</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container-low text-primary hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-colors" onclick="openQuickModal('Candidate Notes: Devon Brooks', 'Technical screening passed. Submitted to Chicago FinTech client; client interview confirmed for May 16.')" type="button">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>View Notes / Follow-up</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="candidate-row hover:bg-surface-container-low/60 transition-colors" data-search="priya nair priya.nair@fullstack.us +1 (206) 551-3904 react typescript java" data-status="Contacted">
+<td class="py-space-md px-space-md font-label-lg text-label-lg text-on-surface">Priya Nair</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface">priya.nair@fullstack.us</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm">+1 (206) 551-3904</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-block px-space-sm py-space-xs rounded bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">React / Java Spring</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface">8 Years</td>
+<td class="py-space-md px-space-md">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container text-on-surface hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-colors" onclick="openQuickModal('Secure Resume Access', 'Downloading encrypted PDF: Priya_Nair_Staff_SWE.pdf (SHA-256 verified).')" type="button">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>View / Download PDF</span>
+</button>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">May 10, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">Contacted</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container-low text-primary hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-colors" onclick="openQuickModal('Candidate Notes: Priya Nair', 'Left voicemail and sent intake calendar link. Awaiting availability for 30-min career strategy call.')" type="button">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>View Notes / Follow-up</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="candidate-row hover:bg-surface-container-low/60 transition-colors" data-search="jordanellis j.ellis@netinfra.com +1 (617) 309-8821 azure devops" data-status="Closed">
+<td class="py-space-md px-space-md font-label-lg text-label-lg text-on-surface">Jordan Ellis</td>
+<td class="py-space-md px-space-md">
+<div class="text-on-surface">j.ellis@netinfra.com</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm">+1 (617) 309-8821</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-block px-space-sm py-space-xs rounded bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">Azure DevOps</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface">5 Years</td>
+<td class="py-space-md px-space-md">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container text-on-surface hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-colors" onclick="openQuickModal('Secure Resume Access', 'Downloading encrypted PDF: Jordan_Ellis_Azure_DevOps.pdf (SHA-256 verified).')" type="button">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>View / Download PDF</span>
+</button>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">May 08, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-space-sm py-space-xs rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md">Closed</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container-low text-primary hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-colors" onclick="openQuickModal('Candidate Notes: Jordan Ellis', 'Successfully placed in contract-to-hire role in Boston, MA. Onboarding completed May 09.')" type="button">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>View Notes / Follow-up</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- 3. RECENT INQUIRIES TABLE -->
+<section aria-label="Recent Inquiries" class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-lg">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">03 / Client &amp; Candidate Intake</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-space-xs">Recent Inquiries</h2>
+</div>
+<!-- Search & Status Filter Pills -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md">
+<div class="flex items-center gap-space-sm bg-surface-container-low rounded-lg px-space-md py-space-sm min-w-0 sm:w-64">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+<input class="bg-transparent w-full font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none" id="inquirySearch" oninput="filterInquiries()" placeholder="Search contact or service..." type="search"/>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs" id="inquiryFilterPills">
+<button class="inquiry-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-primary text-on-primary transition-colors" data-status="All" onclick="setInquiryStatus('All', this)" type="button">All</button>
+<button class="inquiry-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-status="New" onclick="setInquiryStatus('New', this)" type="button">New</button>
+<button class="inquiry-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-status="Under Review" onclick="setInquiryStatus('Under Review', this)" type="button">Under Review</button>
+<button class="inquiry-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-status="Assistance in Progress" onclick="setInquiryStatus('Assistance in Progress', this)" type="button">Assistance in Progress</button>
+<button class="inquiry-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-status="Closed" onclick="setInquiryStatus('Closed', this)" type="button">Closed</button>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+<th class="py-space-sm px-space-md rounded-l-lg">Contact Name &amp; Details</th>
+<th class="py-space-sm px-space-md">Requested Service</th>
+<th class="py-space-sm px-space-md">Submission Date</th>
+<th class="py-space-sm px-space-md">Status</th>
+<th class="py-space-sm px-space-md">Internal Notes Preview</th>
+<th class="py-space-sm px-space-md rounded-r-lg text-right">Follow-up Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface" id="inquiryTableBody">
+<!-- Inquiry 1 -->
+<tr class="inquiry-row hover:bg-surface-container-low/60 transition-colors" data-search="nathaniel cole n.cole@meridianhealth.org resume optimization career coaching" data-status="New">
+<td class="py-space-md px-space-md">
+<div class="font-label-lg text-label-lg text-on-surface">Nathaniel Cole</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm">n.cole@meridianhealth.org • (404) 612-8830</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-block px-space-sm py-space-xs rounded bg-surface-container text-on-surface font-label-md text-label-md">Resume &amp; Career Coaching</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">May 14, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">New</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant max-w-xs truncate">Transitioning from Healthcare IT PM to Cloud Program Manager...</td>
+<td class="py-space-md px-space-md text-right">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md transition-colors" onclick="openQuickModal('Inquiry Follow-up: Nathaniel Cole', 'Send initial intake questionnaire and schedule 20-min discovery call.')" type="button">
+<span class="material-symbols-outlined text-[16px]">reply</span>
+<span>Respond</span>
+</button>
+</td>
+</tr>
+<!-- Inquiry 2 -->
+<tr class="inquiry-row hover:bg-surface-container-low/60 transition-colors" data-search="hannah alvarez hannah@apexfintech.com contract-to-hire staffing" data-status="Under Review">
+<td class="py-space-md px-space-md">
+<div class="font-label-lg text-label-lg text-on-surface">Hannah Alvarez</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm">hannah@apexfintech.com • (212) 940-1129</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-block px-space-sm py-space-xs rounded bg-surface-container text-on-surface font-label-md text-label-md">Contract-to-Hire Placement</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">May 13, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">Under Review</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant max-w-xs truncate">Seeking 2 Senior GoLang engineers for Q3 payments platform...</td>
+<td class="py-space-md px-space-md text-right">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container-low text-primary hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-colors" onclick="openQuickModal('Inquiry Follow-up: Hannah Alvarez', 'Prepare shortlist of 3 vetted GoLang candidates from active pipeline.')" type="button">
+<span class="material-symbols-outlined text-[16px]">assignment_ind</span>
+<span>Assign Recruiter</span>
+</button>
+</td>
+</tr>
+<!-- Inquiry 3 -->
+<tr class="inquiry-row hover:bg-surface-container-low/60 transition-colors" data-search="carlos mendez c.mendez@cloudops.net interview prep" data-status="Assistance in Progress">
+<td class="py-space-md px-space-md">
+<div class="font-label-lg text-label-lg text-on-surface">Carlos Mendez</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm">c.mendez@cloudops.net • (305) 442-7710</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-block px-space-sm py-space-xs rounded bg-surface-container text-on-surface font-label-md text-label-md">Technical Interview Prep</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">May 11, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-space-sm py-space-xs rounded-full bg-primary text-on-primary font-label-md text-label-md">Assistance in Progress</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant max-w-xs truncate">Mock system design session completed; final round on May 19...</td>
+<td class="py-space-md px-space-md text-right">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container-low text-primary hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-colors" onclick="openQuickModal('Inquiry Follow-up: Carlos Mendez', 'Log post-mock feedback and share final round prep checklist.')" type="button">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Update Notes</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Lightweight Action Modal -->
+<div class="hidden fixed inset-0 z-50 bg-primary/40 backdrop-blur-sm flex items-center justify-center p-space-md" id="quickModal">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg max-w-md w-full shadow-xl flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="quickModalTitle">Action Details</h3>
+<button class="p-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low" onclick="closeQuickModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant" id="quickModalBody"></p>
+<div class="flex justify-end gap-space-sm pt-space-sm">
+<button class="px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors" onclick="closeQuickModal()" type="button">Done</button>
+</div>
+</div>
+</div>
+<script>
+  let activeCandidateStatus = 'All';
+  let activeInquiryStatus = 'All';
+
+  function setCandidateStatus(status, btn) {
+    activeCandidateStatus = status;
+    document.querySelectorAll('.candidate-pill').forEach(el => {
+      el.classList.remove('bg-primary', 'text-on-primary');
+      el.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+    });
+    btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+    btn.classList.add('bg-primary', 'text-on-primary');
+    filterCandidates();
+  }
+
+  function filterCandidates() {
+    const query = document.getElementById('candidateSearch').value.toLowerCase().trim();
+    document.querySelectorAll('.candidate-row').forEach(row => {
+      const statusMatch = activeCandidateStatus === 'All' || row.dataset.status === activeCandidateStatus;
+      const textMatch = !query || row.dataset.search.includes(query);
+      row.style.display = (statusMatch && textMatch) ? '' : 'none';
+    });
+  }
+
+  function setInquiryStatus(status, btn) {
+    activeInquiryStatus = status;
+    document.querySelectorAll('.inquiry-pill').forEach(el => {
+      el.classList.remove('bg-primary', 'text-on-primary');
+      el.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+    });
+    btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+    btn.classList.add('bg-primary', 'text-on-primary');
+    filterInquiries();
+  }
+
+  function filterInquiries() {
+    const query = document.getElementById('inquirySearch').value.toLowerCase().trim();
+    document.querySelectorAll('.inquiry-row').forEach(row => {
+      const statusMatch = activeInquiryStatus === 'All' || row.dataset.status === activeInquiryStatus;
+      const textMatch = !query || row.dataset.search.includes(query);
+      row.style.display = (statusMatch && textMatch) ? '' : 'none';
+    });
+  }
+
+  function resetAllFilters() {
+    document.getElementById('candidateSearch').value = '';
+    document.getElementById('inquirySearch').value = '';
+    const firstCandPill = document.querySelector('.candidate-pill[data-status="All"]');
+    const firstInqPill = document.querySelector('.inquiry-pill[data-status="All"]');
+    if (firstCandPill) setCandidateStatus('All', firstCandPill);
+    if (firstInqPill) setInquiryStatus('All', firstInqPill);
+  }
+
+  function openQuickModal(title, body) {
+    document.getElementById('quickModalTitle').textContent = title;
+    document.getElementById('quickModalBody').textContent = body;
+    document.getElementById('quickModal').classList.remove('hidden');
+  }
+
+  function closeQuickModal() {
+    document.getElementById('quickModal').classList.add('hidden');
+  }
+</script></main></div></body></html>
