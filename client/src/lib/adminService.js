@@ -1,4 +1,4 @@
-import { apiRequest } from './apiClient.js';
+import { apiRequest, downloadProtectedFile } from './apiClient.js';
 
 const toQueryString = (params = {}) => {
   const searchParams = new URLSearchParams();
@@ -53,6 +53,9 @@ export const updateCandidateFollowUp = (id, { nextFollowUpAt, followUpNote }) =>
 
 export const fetchCandidateResumeAccess = (id) =>
   apiRequest(`/api/admin/candidates/${id}/resume`);
+
+export const downloadCandidateResumeFile = (streamPath, fallbackFilename) =>
+  downloadProtectedFile(streamPath, fallbackFilename);
 
 export const deleteCandidateRecord = (id) =>
   apiRequest(`/api/admin/candidates/${id}`, {

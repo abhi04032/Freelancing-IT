@@ -1,6 +1,15 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const DEFAULT_LOCAL_RESUME_DIR = path.resolve(
+  __dirname,
+  '../../private-uploads/resumes'
+);
 
 const parseOrigins = (raw) => {
   if (!raw) return ['http://localhost:5173'];
@@ -29,6 +38,10 @@ export const getEnv = () => {
       process.env.COOKIE_SECURE !== undefined
         ? process.env.COOKIE_SECURE === 'true'
         : isProduction,
+    storageMode: (process.env.RESUME_STORAGE_MODE || 'auto').toLowerCase(),
+    localResumeDir: process.env.LOCAL_RESUME_DIR
+      ? path.resolve(process.env.LOCAL_RESUME_DIR)
+      : DEFAULT_LOCAL_RESUME_DIR,
     cloudinary: {
       cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
       apiKey: process.env.CLOUDINARY_API_KEY || '',
@@ -83,14 +96,14 @@ export const validateProductionEnv = () => {
   }
 
   if (!current.isTest) {
-    if (!isCloudinaryConfigured()) {
-      console.warn(
-        '[env] Cloudinary credentials are not set. Resume uploads will return 503 until configured.'
+    if (!isCloudinaryConfigured() && current.storageMode !== 'cloudinary') {
+      console.info(
+        '[env] Cloudinary not configured; using temporary private local resume storage (server/private-uploads/resumes).'
       );
     }
     if (!isSmtpConfigured()) {
-      console.warn(
-        '[env] SMTP credentials are not set. Email notifications will be skipped.'
+      console.info(
+        '[env] SMTP not configured; notifications will log safely to server console without PII.'
       );
     }
   }

@@ -1,162 +1,103 @@
-# Deployment Guide — Independent IT Career Support
+# Zero-Budget Setup & Free Deployment Guide — Independent IT Career Support
 
-This step-by-step guide walks you through deploying the application for free/low cost using **MongoDB Atlas** (database), **Cloudinary** (private resume storage), **Render** (Node.js/Express API), and **Vercel** (React + Vite frontend).
+This guide explains how to run this project locally at **\$0 cost** and optionally deploy it using **free tiers only** (**GitHub Free**, **MongoDB Atlas M0 Free**, **Render Free**, and **Vercel Hobby**) without buying a domain or paying for external services.
 
-> Read [ENVIRONMENT_SETUP.md](./ENVIRONMENT_SETUP.md) first to understand every environment variable referenced below.
+> Read [ENVIRONMENT_SETUP.md](./ENVIRONMENT_SETUP.md) first to understand required vs. optional variables.
 
 ---
 
-## Architecture Overview
+## 1. Free Tools vs. Paid Features (Know Before You Deploy)
+
+### Included at \$0 Cost
+- **GitHub Free:** Private repository hosting and source control.
+- **MongoDB Atlas `M0` Free:** `512 MB` cloud database (already connected via `server/.env` locally).
+- **Private Local Resume Storage (Dev/Learning Default):** Stores dummy PDF/DOCX uploads outside public folders in `server/private-uploads/resumes/` with `5 MB` cap, magic-byte validation, path-traversal protection, admin-only streaming downloads, and delete cleanup.
+- **Console Notification Logger (`[dev-notify]`):** Logs non-PII submission events safely to the backend terminal when SMTP is disabled.
+- **Vercel Hobby (Free, Non-Commercial/Personal Learning):** Static React + Vite hosting on `https://<project>.vercel.app` with free HTTPS.
+- **Render Free (Free Web Service):** Node.js + Express hosting on `https://<service>.onrender.com` with free HTTPS. *(Availability and monthly free-hour limits are governed by Render’s current Free plan terms.)*
+
+### Important Free-Tier Limitations
+1. **Local Storage Is Temporary on Render Free:** Render Free uses an **ephemeral filesystem**. Local files saved in `server/private-uploads/resumes/` stay intact on your PC during local learning, but on Render Free they are **wiped whenever the service sleeps, restarts, or redeploys**. Do **not** upload real candidate resumes or real personal data.
+2. **Cold Starts / Sleeping Services:** Render Free services sleep after ~15 minutes of inactivity and take ~30–60 seconds to wake up on the next request. (The frontend upload client allows a `60s` timeout.)
+3. **Provider-Generated Subdomains & Safari Cookies:** Without a custom domain, `.vercel.app` and `.onrender.com` are cross-origin sites (`SameSite=None; Secure=true`). Safari Intelligent Tracking Prevention (ITP) may block third-party admin login cookies between `.vercel.app` and `.onrender.com`—use Chrome, Edge, or Firefox to test `/admin/login` on free subdomains.
+4. **No Automated Cloud Backups on Atlas M0:** MongoDB Atlas M0 does not include automated snapshot backups.
+5. **No Outbound Inbox Emails Without SMTP:** Form submissions succeed (`201 Created`) and log `[dev-notify]` events to the server console instead of emailing real inboxes.
+
+### Features That Require Paid Plans (Not Needed Here)
+- Custom domain registration (`.com` / `.org`) and DNS email (`SPF`/`DKIM`/`DMARC`) setup
+- Always-on (zero-sleep) backend instances & persistent Render Disks (`plan: starter` or higher)
+- MongoDB Atlas automated continuous backups (`M10+`)
+- High-volume commercial transactional email delivery
+
+*(Optional Free Upgrade Path Later: If you ever want uploaded test resumes to persist across Render Free sleeps at \$0 cost, you can optionally connect a **Cloudinary Free** account or **Supabase Storage Free** bucket—Cloudinary support is already built in and activates automatically if you add its env vars.)*
+
+---
+
+## 2. Architecture Overview (Zero-Budget Mode)
 
 ```text
-Visitor / Admin Browser (HTTPS)
+Browser (HTTPS on provider URL or http://localhost:5173)
    │
-   ├──► Vercel Static Edge (React + Vite SPA from client/)
+   ├──► Vercel Hobby Static Edge (React + Vite SPA from client/)
    │       └─ Security headers + X-Robots-Tag: noindex on /admin/*
    │
-   └──► Render Web Service (Node.js + Express API from server/)
-           ├─ HttpOnly JWT cookie auth + CSRF origin/header protection
-           ├─ MongoDB Atlas (Candidates, Inquiries, Admins collections)
-           ├─ Cloudinary Private Raw Storage (type: authenticated)
-           └─ SMTP Transactional Email (alerts + confirmations)
+   └──► Render Free Web Service or Local Node Server (Express API in server/)
+           ├─ HttpOnly JWT cookie auth + CSRF origin/header checks
+           ├─ MongoDB Atlas M0 Free (Candidates, Inquiries, Admins)
+           ├─ Private Local Storage (server/private-uploads/resumes/) [Default]
+           │   └─ Optional: Cloudinary Free (type: authenticated) if configured
+           └─ PII-Free Console Logger ([dev-notify]) [Default]
+               └─ Optional: SMTP transporter if configured
 ```
 
 ---
 
-## Step 1: Push Your Code to GitHub
+## 3. Recommended Learning Workflow (Local First, Deploy Later)
 
-1. Initialize a Git repository (if not already initialized) and verify no `.env` files are staged:
-   ```bash
-   git status
-   ```
-   Confirm `server/.env` and `client/.env` do **not** appear as tracked or staged files. Only `.env.example` files should be committed.
-2. Create a private repository on GitHub and push your `main` branch.
+### Stage 1: GitHub Free (Already Done)
+- Source code lives safely in your private GitHub repository with `.gitignore` blocking `.env` files, `node_modules/`, `client/dist/`, and `private-uploads/`.
 
----
+### Stage 2: MongoDB Atlas M0 Free (Already Connected Locally)
+- Cluster `Cluster0` (`us-east-1`) connected using `itcs_app_user` (`readWriteAnyDatabase`) and database `independent_it_career_support`.
+- **Important note before free Render deployment:** Render Free outbound IP addresses are dynamic/shared, not your home PC IP. When you deploy to Render Free later, you will need to configure Atlas Network Access for Render’s allowed IPs (or review Render’s published outbound IP list in Atlas Network Access—never leave broad access enabled carelessly with weak passwords).
 
-## Step 2: Set Up MongoDB Atlas (Database + Backups)
-
-1. Create an account/project in **MongoDB Atlas** and provision a cluster (choose a **US region**, e.g., `us-east-1` N. Virginia, close to your Render region).
-2. Under **Database Access**, create a dedicated database user with a strong auto-generated password and **Read and write to any database** (or scoped to your production database name).
-3. Under **Network Access**, allow connections from your Render service outbound IPs (or `0.0.0.0/0` initially while restricting access via strong credentials and TLS).
-4. Click **Connect -> Drivers** and copy the `mongodb+srv://...` connection string. Insert your database name before `?retryWrites=true` (for example: `.../independent_it_career_support?retryWrites=true&w=majority`).
-5. **Backups:** Enable MongoDB Atlas automated snapshots (available on dedicated tiers; on M0 free tier, schedule regular encrypted `mongodump` exports stored privately).
+### Stage 3: Local Full-Stack Practice (100% Free on Your PC)
+1. Ensure `server/.env` has `MONGODB_URI`, a strong generated `JWT_SECRET`, and `CLIENT_ORIGIN=http://localhost:5173`.
+2. Leave `CLOUDINARY_*` and `SMTP_*` empty.
+3. Run `npm run seed:admin` inside `server/` with temporary `ADMIN_SEED_*` variables to create your local admin login.
+4. Start `npm run dev` in `server/` and `npm run dev` in `client/`.
+5. Practice submitting dummy PDF/DOCX resumes, inspecting `[dev-notify]` console logs, logging into `/admin/login`, downloading private resumes, updating statuses/notes, and deleting dummy records.
 
 ---
 
-## Step 3: Set Up Cloudinary (Private Resume Storage)
+## 4. Optional Free Cloud Deployment (When Ready)
 
-1. Sign in to **Cloudinary** (a free account works for initial launch).
-2. From the **Dashboard**, note your:
-   - `CLOUDINARY_CLOUD_NAME`
-   - `CLOUDINARY_API_KEY`
-   - `CLOUDINARY_API_SECRET`
-3. Under **Settings -> Security**, ensure unsigned raw uploads are disabled and authenticated delivery is enabled.
-4. No public bucket setup is required: our backend (`server/src/services/storageService.js`) enforces `resource_type: 'raw'` and `type: 'authenticated'` on every upload, and issues 120-second signed/proxied downloads only to logged-in admins.
+### A. Backend on Render Free (`render.yaml`)
+The included [`render.yaml`](./render.yaml) is preconfigured with **`plan: free`**:
+1. Sign in to **[https://render.com](https://render.com)** (using your GitHub account, Free tier—no paid plan selection).
+2. Choose **New + -> Blueprint** (or **New + -> Web Service** with **Root Directory** = `server`, **Build Command** = `npm install`, **Start Command** = `npm start`, **Health Check Path** = `/api/health`).
+3. Confirm plan is **Free (`$0/month`)**.
+4. Enter only the **3 required** secret/origin environment variables:
+   - `CLIENT_ORIGIN` *(update after Vercel gives you your `.vercel.app` URL)*
+   - `MONGODB_URI` *(your Atlas M0 string)*
+   - `JWT_SECRET` *(generate a fresh 48-byte random hex string for production)*
+   Keep `NODE_ENV=production`, `COOKIE_SAME_SITE=none`, `COOKIE_SECURE=true`, and `RESUME_STORAGE_MODE=auto`.
+5. Wait for `/api/health` to report HTTP `200` (`"database": "connected"`).
+6. Seed your admin user once from your local terminal (temporarily pointing `server/.env` or shell `MONGODB_URI` to the Atlas DB if not already seeded—you only need to seed the database once!).
 
----
-
-## Step 4: Set Up SMTP / Email Notifications
-
-Choose a reliable transactional SMTP provider (such as **Resend**, **SendGrid**, **Postmark**, **Amazon SES**, or **Zoho Mail**). Do not rely on personal consumer email passwords with low daily limits.
-
-Collect:
-- `SMTP_HOST`
-- `SMTP_PORT` (`587` recommended)
-- `SMTP_SECURE` (`false` for port `587`)
-- `SMTP_USER`
-- `SMTP_PASS`
-- `EMAIL_FROM` (verified sender address matching your domain)
-- `ADMIN_NOTIFICATION_EMAIL` (team inbox receiving new candidate/inquiry alerts)
-
-*(Configure SPF, DKIM, and DMARC DNS records on your custom domain so notifications do not land in spam.)*
-
----
-
-## Step 5: Deploy Backend API on Render
-
-The repository includes a ready-to-use Render Blueprint at [`render.yaml`](./render.yaml).
-
-1. Sign in to **Render -> New + -> Blueprint** and connect your GitHub repository (or create a **Web Service** with **Root Directory** = `server`).
-2. Verify build and start settings match `render.yaml`:
-   - **Runtime:** Node
-   - **Root Directory:** `server`
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-   - **Health Check Path:** `/api/health`
-3. Set all environment variables marked `sync: false` in Render's **Environment** tab:
-   - `NODE_ENV=production`
-   - `PORT=10000`
-   - `CLIENT_ORIGIN=https://your-vercel-app.vercel.app` *(update later when you attach your custom domain, comma-separated if multiple)*
-   - `MONGODB_URI=<your Atlas URI>`
-   - `JWT_SECRET=<your 48+ byte random hex secret>`
-   - `JWT_EXPIRES_IN=8h`
-   - `COOKIE_SAME_SITE=none` *(cross-origin Vercel frontend + Render backend)*
-   - `COOKIE_SECURE=true`
-   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_RESUME_FOLDER=independent-it-career-support/resumes`
-   - `SMTP_HOST`, `SMTP_PORT=587`, `SMTP_SECURE=false`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `ADMIN_NOTIFICATION_EMAIL`
-4. Deploy and wait for `/api/health` to return HTTP `200`:
-   ```json
-   {
-     "success": true,
-     "status": "ok",
-     "database": "connected"
-   }
-   ```
-5. Copy your live Render URL (e.g., `https://independent-it-career-support-api.onrender.com`).
-
-### Create Your First Admin Account (One-Time Seed)
-
-From Render's **Shell** tab (or from your local terminal pointing `MONGODB_URI` to Atlas with `ADMIN_SEED_NAME`, `ADMIN_SEED_EMAIL`, and `ADMIN_SEED_PASSWORD` temporarily set in your shell session):
-
-```bash
-cd server
-npm run seed:admin
-```
-
-Verify the script prints success without errors, then clear temporary `ADMIN_SEED_*` secrets if run locally or in a shell session.
-
----
-
-## Step 6: Deploy Frontend on Vercel
-
-The repository includes [`client/vercel.json`](./client/vercel.json) with SPA routing, security headers, and `/admin/*` `noindex` headers.
-
-1. Sign in to **Vercel -> Add New -> Project** and import your GitHub repository.
-2. Configure Project Settings:
-   - **Framework Preset:** Vite
+### B. Frontend on Vercel Hobby (`client/vercel.json`)
+1. Sign in to **[https://vercel.com](https://vercel.com)** (Hobby Free plan for personal learning projects).
+2. Click **Add New -> Project** and import your GitHub repository.
+3. Set:
+   - **Framework Preset:** `Vite`
    - **Root Directory:** `client`
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
-3. Add **Environment Variables** in Vercel:
-   - `VITE_API_BASE_URL=https://independent-it-career-support-api.onrender.com` *(your Render URL, no trailing slash)*
-   - `VITE_CONTACT_EMAIL=<your official contact email>`
-   - `VITE_WHATSAPP_NUMBER=<digits-only US number, e.g. 15551234567>`
-4. Click **Deploy**.
-5. Copy your Vercel URL (e.g., `https://independent-it-career-support.vercel.app`) and make sure it matches `CLIENT_ORIGIN` in Render (redeploy/save env on Render if needed).
+4. Set **Environment Variables** in Vercel:
+   - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com` *(no trailing slash)*
+   - Leave `VITE_CONTACT_EMAIL` / `VITE_WHATSAPP_NUMBER` blank or with harmless demo placeholders.
+5. Deploy and copy your generated `https://<your-project>.vercel.app` URL.
+6. Paste that exact `https://<your-project>.vercel.app` URL into `CLIENT_ORIGIN` in Render so CORS and CSRF checks allow browser requests.
 
----
-
-## Step 7: Custom Domain & Safari Cross-Site Cookie Optimization (Recommended)
-
-Because Safari Intelligent Tracking Prevention (ITP) can block third-party cookies between `vercel.app` and `onrender.com`, for maximum browser compatibility in production we recommend **either**:
-
-1. **Subdomain Pairing (Easiest):**
-   - Point `www.your-domain.com` (and apex `your-domain.com`) to **Vercel**.
-   - Point `api.your-domain.com` to **Render** (under Render -> Settings -> Custom Domains).
-   - Both sit on the same parent site (`your-domain.com`), so browsers treat cookies as first-party! You can then set `COOKIE_SAME_SITE=lax` and `COOKIE_SECURE=true`, `VITE_API_BASE_URL=https://api.your-domain.com`, and `CLIENT_ORIGIN=https://your-domain.com,https://www.your-domain.com`.
-
-2. **Vercel `/api/*` Rewrite Proxy (Single Origin):**
-   - Add a rewrite rule in `client/vercel.json` **above** the catch-all SPA rewrite so `/api/:path*` proxies directly to `https://independent-it-career-support-api.onrender.com/api/:path*`.
-   - Leave `VITE_API_BASE_URL` blank and set `COOKIE_SAME_SITE=lax` + `COOKIE_SECURE=true`.
-   - Note: Vercel serverless rewrites enforce request body limits; if candidates upload resumes near `5 MB`, Subdomain Pairing (`api.your-domain.com` direct to Render) is strongly preferred so multipart uploads never hit proxy limits.
-
----
-
-## Step 8: Post-Deploy Smoke Test
-
-After connecting DNS and HTTPS certificates:
-1. Open `https://your-domain.com` and verify every public page loads cleanly on desktop and mobile.
-2. Check `https://api.your-domain.com/api/health` returns `200 OK` with `"database": "connected"`.
-3. Submit a test inquiry on `/contact-us` and a test resume on `/submit-profile` (using a test PDF), verify confirmation messages and email alerts arrive, and confirm no public URL exists for the uploaded resume.
-4. Visit `/admin/login`, sign in with your seeded admin credentials, inspect dashboard stats, view/download the test resume, test status updates/notes, and delete the test candidate record afterwards so only real data remains.
+### C. Alternative Free Host Note (If Render Free Limits Are Reached)
+If Render’s free hours or sleep rules do not suit your testing later, the standard Node/Express backend (`server/`) can also run on any Node-compatible free/sandbox tier (e.g., Koyeb Free, Glitch/Fly/local tunnel during demos) with zero code lock-in, as long as `NODE_ENV`, `PORT`, `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_ORIGIN` are set.

@@ -10,7 +10,7 @@
     "start": "node src/server.js",
     "seed:admin": "node src/scripts/seedAdmin.js",
     "test": "node --test tests/*.test.js",
-    "check": "node --check src/server.js && node --check src/app.js && node --check src/config/db.js && node --check src/config/env.js && node --check src/config/cloudinary.js && node --check src/middleware/csrfMiddleware.js && node --check src/routes/healthRoutes.js && node --check src/scripts/seedAdmin.js"
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/config/db.js && node --check src/config/env.js && node --check src/config/cloudinary.js && node --check src/middleware/csrfMiddleware.js && node --check src/routes/healthRoutes.js && node --check src/services/storageService.js && node --check src/services/emailService.js && node --check src/controllers/candidateController.js && node --check src/scripts/seedAdmin.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

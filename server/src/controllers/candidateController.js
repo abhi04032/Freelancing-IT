@@ -2,6 +2,7 @@ import Candidate from '../models/Candidate.js';
 import {
   deletePrivateResume,
   generateSignedResumeUrl,
+  readLocalResumeBuffer,
   uploadPrivateResume,
 } from '../services/storageService.js';
 import { sendCandidateNotifications } from '../services/emailService.js';
@@ -22,6 +23,7 @@ export const createCandidateController = ({
   uploadResume = uploadPrivateResume,
   removeResume = deletePrivateResume,
   getSignedResume = generateSignedResumeUrl,
+  readLocalResume = readLocalResumeBuffer,
   notifyCandidate = sendCandidateNotifications,
   fetchRemoteResume = fetch,
 } = {}) => ({
@@ -65,7 +67,9 @@ export const createCandidateController = ({
       });
     } catch (err) {
       if (uploadedResume?.publicId) {
-        await removeResume(uploadedResume.publicId);
+        await removeResume(uploadedResume.publicId, {
+          storageProvider: uploadedResume.storageProvider,
+        });
       }
       return next(err);
     }
@@ -209,6 +213,40 @@ export const createCandidateController = ({
         return next(new AppError(404, 'NOT_FOUND', 'Candidate profile not found.'));
       }
 
+      if (candidate.resume?.storageProvider === 'local') {
+        console.info(
+          `[audit] Admin ${req.admin.id} accessed resume for candidate ${req.params.id}`
+        );
+
+        if (req.query.download === 'stream') {
+          const buffer = await readLocalResume(candidate.resume);
+          const safeFilename = sanitizeFilename(candidate.resume.originalFilename);
+
+          res.setHeader(
+            'Content-Type',
+            candidate.resume.mimeType || 'application/octet-stream'
+          );
+          res.setHeader(
+            'Content-Disposition',
+            `attachment; filename="${safeFilename}"`
+          );
+          res.setHeader('X-Content-Type-Options', 'nosniff');
+          res.setHeader('Cache-Control', 'no-store');
+          return res.status(200).send(buffer);
+        }
+
+        return res.status(200).json({
+          success: true,
+          data: {
+            storageProvider: 'local',
+            streamPath: `/api/admin/candidates/${req.params.id}/resume?download=stream`,
+            filename: candidate.resume.originalFilename,
+            mimeType: candidate.resume.mimeType,
+            fileSizeBytes: candidate.resume.fileSizeBytes,
+          },
+        });
+      }
+
       const access = getSignedResume(candidate.resume);
 
       console.info(
@@ -255,7 +293,7 @@ export const createCandidateController = ({
   async deleteCandidate(req, res, next) {
     try {
       const candidate = await CandidateModel.findById(req.params.id)
-        .select('resume.publicId')
+        .select('resume.publicId resume.storageProvider')
         .lean();
 
       if (!candidate) {
@@ -263,7 +301,10 @@ export const createCandidateController = ({
       }
 
       if (candidate.resume?.publicId) {
-        await removeResume(candidate.resume.publicId, { throwOnError: true });
+        await removeResume(candidate.resume.publicId, {
+          storageProvider: candidate.resume.storageProvider,
+          throwOnError: true,
+        });
       }
 
       await CandidateModel.deleteOne({ _id: candidate._id });

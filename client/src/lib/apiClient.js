@@ -95,3 +95,38 @@ export function uploadMultipartWithProgress(path, formData, onProgress) {
     xhr.send(formData);
   });
 }
+
+export async function downloadProtectedFile(path, fallbackFilename = 'resume') {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    credentials: 'include',
+    headers: {
+      'X-Requested-With': 'XMLHttpRequest',
+    },
+  });
+
+  if (!response.ok) {
+    const contentType = response.headers.get('content-type') || '';
+    const payload = contentType.includes('application/json')
+      ? await response.json()
+      : null;
+    throw new ApiError(
+      response.status,
+      payload?.error?.code || 'DOWNLOAD_FAILED',
+      payload?.error?.message || 'Unable to download private resume.'
+    );
+  }
+
+  const disposition = response.headers.get('content-disposition') || '';
+  const match = disposition.match(/filename="([^"]+)"/i);
+  const filename = match?.[1] || fallbackFilename;
+
+  const blob = await response.blob();
+  const objectUrl = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = objectUrl;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+}

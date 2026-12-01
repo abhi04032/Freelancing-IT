@@ -1,9 +1,13 @@
+# Zero-Budget Render Free Blueprint (Optional Backend Hosting)
+# Note: Render Free has an ephemeral filesystem (local resumes wipe on sleep/redeploy)
+# and sleeps after 15 minutes of inactivity. Do NOT upload real candidate documents.
+
 services:
   - type: web
     name: independent-it-career-support-api
     runtime: node
     rootDir: server
-    plan: starter
+    plan: free
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
@@ -24,25 +28,8 @@ services:
         value: none
       - key: COOKIE_SECURE
         value: "true"
-      - key: CLOUDINARY_CLOUD_NAME
-        sync: false
-      - key: CLOUDINARY_API_KEY
-        sync: false
-      - key: CLOUDINARY_API_SECRET
-        sync: false
-      - key: CLOUDINARY_RESUME_FOLDER
-        value: independent-it-career-support/resumes
-      - key: SMTP_HOST
-        sync: false
-      - key: SMTP_PORT
-        value: "587"
-      - key: SMTP_SECURE
-        value: "false"
-      - key: SMTP_USER
-        sync: false
-      - key: SMTP_PASS
-        sync: false
-      - key: EMAIL_FROM
-        sync: false
-      - key: ADMIN_NOTIFICATION_EMAIL
-        sync: false
+      - key: RESUME_STORAGE_MODE
+        value: auto
+      # Optional Free External Services (add in Render Dashboard only if desired later):
+      # CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, CLOUDINARY_RESUME_FOLDER
+      # SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, EMAIL_FROM, ADMIN_NOTIFICATION_EMAIL

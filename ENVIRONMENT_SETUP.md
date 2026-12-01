@@ -1,28 +1,32 @@
-# Environment Setup Guide — Independent IT Career Support
+# Environment Setup Guide — Independent IT Career Support (Zero-Budget Edition)
 
-This guide explains every environment variable used by the **frontend (`client/`)** and **backend (`server/`)**, how to configure your machine for local development, and what values change in production.
+This guide explains every environment variable in [`server/.env.example`](./server/.env.example) and [`client/.env.example`](./client/.env.example), clearly separating **required local/free variables**, **optional free external services**, and **free-tier deployment settings**.
 
-> **Security Rule:** Never commit real `.env` files, passwords, API keys, or secrets to Git. Only template files (`client/.env.example` and `server/.env.example`) belong in version control. The root `.gitignore` ignores all `.env` files automatically.
+> **Zero-Budget Rules:**
+> - **\$0 required:** You do **not** need Cloudinary, a paid SMTP service, or a custom domain to run, learn, test, or deploy this app.
+> - **Never commit `.env`:** Only `.env.example` templates belong in Git. Root [`.gitignore`](./.gitignore) and [`server/.gitignore`](./server/.gitignore) block `.env` files and `private-uploads/`.
+> - **Test data only:** Never upload real candidate resumes or real personal data in development or free-tier learning deployments.
 
 ---
 
 ## 1. Quick Local Setup (First Time)
 
-1. Copy the template files (keep the `.example` originals intact):
+1. Copy the template files (keep the `.example` originals unchanged):
    - Copy `server/.env.example` to `server/.env`
    - Copy `client/.env.example` to `client/.env`
-2. Generate a strong random `JWT_SECRET` locally by running:
+2. Generate a random `JWT_SECRET` on your computer (never share it):
    ```bash
    node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
    ```
-   Copy the output string into `JWT_SECRET=` in `server/.env`. (Production requires at least 32 characters.)
-3. Fill in your MongoDB connection string (`MONGODB_URI`), optional Cloudinary keys (for resume uploads), optional SMTP settings (for emails), and one-time admin seed credentials (`ADMIN_SEED_NAME`, `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD`).
-4. Run the one-time admin seed script from `server/`:
+   Paste the output into `JWT_SECRET=` in `server/.env`. (Production requires at least 32 characters.)
+3. Paste your free **MongoDB Atlas M0** connection string into `MONGODB_URI=` in `server/.env`.
+4. Leave `CLOUDINARY_*` and `SMTP_*` blank—the backend automatically uses **private local resume storage** (`server/private-uploads/resumes/`) and **PII-free `[dev-notify]` console logging**.
+5. Set temporary `ADMIN_SEED_NAME`, `ADMIN_SEED_EMAIL`, and `ADMIN_SEED_PASSWORD` in `server/.env` (or shell) and create your initial local test admin:
    ```bash
    cd server
    npm run seed:admin
    ```
-5. Start development servers in two terminals:
+6. Start both servers in separate terminals:
    - Terminal 1 (Backend): `cd server && npm run dev`
    - Terminal 2 (Frontend): `cd client && npm run dev`
 
@@ -30,79 +34,61 @@ This guide explains every environment variable used by the **frontend (`client/`
 
 ## 2. Backend Variables (`server/.env`)
 
-Reference template: `server/.env.example`
+Reference template: [`server/.env.example`](./server/.env.example)
 
-### Core Runtime & CORS
+### A. Required Core Settings
 
-| Variable | Local Development | Production (Render) | Purpose |
+| Variable | Local Development | Free Cloud Deploy (Render Free + Vercel Hobby) | Purpose |
 | :--- | :--- | :--- | :--- |
-| `NODE_ENV` | `development` | `production` | Enables strict startup checks (`validateProductionEnv`), production CORS/CSRF enforcement, and `503` DB health status checks. |
-| `PORT` | `5000` | `10000` | Port Express listens on (`render.yaml` uses `10000`). |
-| `CLIENT_ORIGIN` | `http://localhost:5173` | `https://your-domain.com,https://your-app.vercel.app` | Comma-separated exact HTTPS origins allowed by CORS and CSRF `Origin`/`Referer` checks. Trailing slashes are stripped automatically; wildcard `*` is rejected in production. |
+| `NODE_ENV` | `development` | `production` | Enables strict production env validation, CORS/CSRF rules, and DB-aware `/api/health` checks (`503` if DB disconnected). |
+| `PORT` | `5000` | `10000` | Port Express listens on (`render.yaml` sets `10000`). |
+| `CLIENT_ORIGIN` | `http://localhost:5173` | `https://your-project.vercel.app` | Exact allowed origin(s), comma-separated, no trailing slash. Wildcard `*` is rejected in production. |
+| `MONGODB_URI` | Atlas M0 URI | Atlas M0 URI | Free `512 MB` MongoDB Atlas SRV string targeting `independent_it_career_support`. |
+| `JWT_SECRET` | Random 32+ chars | Random 32+ chars | Signs `HttpOnly` JWT cookie (`itcs_admin_token`). |
+| `JWT_EXPIRES_IN` | `8h` | `8h` | Admin session expiration (optional; defaults to `8h`). |
+| `COOKIE_SAME_SITE` | `lax` | `none` | Use `lax` locally; use `none` across `.vercel.app` and `.onrender.com`. |
+| `COOKIE_SECURE` | `false` | `true` | Must be `true` on HTTPS in production (`SameSite=None` requires `Secure=true`). |
 
-### Database & Authentication
+### B. Private Local Resume Storage (Zero-Budget Default)
 
-| Variable | Required? | Purpose & Notes |
+| Variable | Default | Purpose & Limitations |
 | :--- | :--- | :--- |
-| `MONGODB_URI` | Required | MongoDB Atlas SRV connection string (or local `mongodb://127.0.0.1:27017/...` in dev). Ensure Atlas network access allows your server IP / Render outbound IPs. |
-| `JWT_SECRET` | Required | Random cryptographic secret (minimum 32 chars in production) used to sign admin session JWTs stored in the `itcs_admin_token` `HttpOnly` cookie. |
-| `JWT_EXPIRES_IN` | Optional (`8h`) | Admin JWT session lifetime (default: `8h`). |
-| `COOKIE_SAME_SITE` | Local: `lax`<br>Cross-origin prod: `none`<br>Same-origin proxy: `lax` | Controls cross-site cookie behavior. Use `none` when Vercel and Render are on different domains; use `lax` locally or when proxying `/api/*` through your custom Vercel domain. |
-| `COOKIE_SECURE` | Local: `false`<br>Production: `true` | Must be `true` on HTTPS in production (browsers reject `SameSite=None` cookies if `Secure` is not `true`). |
+| `RESUME_STORAGE_MODE` | `auto` | `auto` uses Cloudinary if credentials are present, otherwise falls back automatically to **private local disk** (`local`). Can also be forced to `local` or `cloudinary`. |
+| `LOCAL_RESUME_DIR` | *(blank -> `server/private-uploads/resumes`)* | Optional path override (used internally by automated tests). Stored outside any public/static folder. **Temporary learning/dev storage only**—ephemeral on Render Free. |
 
-### Initial Admin Seed (`npm run seed:admin`)
+### C. One-Time Initial Admin Seed (`npm run seed:admin`)
 
-| Variable | Purpose |
-| :--- | :--- |
-| `ADMIN_SEED_NAME` | Display name stored on the seeded admin user (e.g., `Operations Lead`). |
-| `ADMIN_SEED_EMAIL` | Email address used to sign in at `/admin/login`. |
-| `ADMIN_SEED_PASSWORD` | Strong password hashed with `bcryptjs` (salt rounds `12`) into MongoDB. Never stored in plaintext. |
-
-> **Important:** `ADMIN_SEED_*` variables are only needed when creating or updating the initial admin account via `cd server && npm run seed:admin`. Do not leave `ADMIN_SEED_PASSWORD` in Render's runtime environment unless you intend to re-run seeding.
-
-### Private Resume Storage (Cloudinary)
-
-| Variable | Required for Uploads? | Purpose |
+| Variable | Required? | Purpose |
 | :--- | :--- | :--- |
-| `CLOUDINARY_CLOUD_NAME` | Yes | Your Cloudinary cloud name from the Cloudinary Dashboard. |
-| `CLOUDINARY_API_KEY` | Yes | Cloudinary API key (server-side only). |
-| `CLOUDINARY_API_SECRET` | Yes | Cloudinary API secret (server-side only). |
-| `CLOUDINARY_RESUME_FOLDER` | Recommended | Destination folder in Cloudinary (`independent-it-career-support/resumes` by default). Files are uploaded as `resource_type: 'raw'` and `type: 'authenticated'` so no public URL exists. |
+| `ADMIN_SEED_NAME` | Only during seed | Display name for the initial admin user. |
+| `ADMIN_SEED_EMAIL` | Only during seed | Sign-in email used at `/admin/login`. |
+| `ADMIN_SEED_PASSWORD` | Only during seed | Strong password hashed via `bcryptjs` (cost `12`) into MongoDB. Never leave test/admin passwords in Render runtime env vars. |
 
-> If Cloudinary credentials are omitted locally, the server still boots (logging a startup warning), and resume submissions safely return HTTP `503`.
+### D. Optional Free External Services (Leave Blank by Default)
 
-### Email Notifications (Nodemailer / SMTP)
-
-| Variable | Purpose |
-| :--- | :--- |
-| `SMTP_HOST` | Outbound SMTP host (e.g., your transactional email provider's SMTP relay). |
-| `SMTP_PORT` | Usually `587` (STARTTLS) or `465` (SSL/TLS). |
-| `SMTP_SECURE` | `false` for port `587`, `true` for port `465`. |
-| `SMTP_USER` | SMTP login username. |
-| `SMTP_PASS` | SMTP password or app-specific API password. |
-| `EMAIL_FROM` | Verified sender address (e.g., `Independent IT Career Support <no-reply@your-domain.com>`). |
-| `ADMIN_NOTIFICATION_EMAIL` | Destination inbox where new candidate and inquiry alert emails are delivered. |
-
-> If SMTP variables are omitted, the server logs a warning and skips email delivery without failing form submissions.
+| Service & Variables | What Happens If Left Blank | Optional Free Alternative Later |
+| :--- | :--- | :--- |
+| **Cloudinary:** `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_RESUME_FOLDER` | Backend uses private local disk (`server/private-uploads/resumes/`) automatically with zero errors. | Cloudinary Free tier (`type: authenticated` raw storage) persists uploads across Render Free restarts. |
+| **SMTP Email:** `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `ADMIN_NOTIFICATION_EMAIL` | Backend logs a safe `[dev-notify]` console line (`id`, `service`/`storage`, `status` — **no PII**) instead of sending real email. | Free dev/sandbox SMTP (such as Ethereal Email or free-tier transactional SMTP within provider limits). |
 
 ---
 
 ## 3. Frontend Public Variables (`client/.env`)
 
-Reference template: `client/.env.example`
+Reference template: [`client/.env.example`](./client/.env.example)
 
-> **Warning:** Vite embeds every `VITE_*` variable directly into public browser JavaScript during `npm run build`. Never place secrets, private keys, or database credentials in `client/.env`.
+> **Important:** Vite bundles every `VITE_*` variable into public browser JavaScript. Never place secrets, passwords, or `MONGODB_URI` here.
 
-| Variable | Local Value | Production Value | Purpose |
+| Variable | Local Development | Free Cloud Deploy (Vercel Hobby) | Purpose |
 | :--- | :--- | :--- | :--- |
-| `VITE_API_BASE_URL` | *(leave blank)* | `https://your-backend.onrender.com` *(or leave blank if using a Vercel `/api/*` rewrite)* | Base URL prepended to `/api/...` requests. Locally, Vite proxies `/api` to `http://localhost:5000`. |
-| `VITE_CONTACT_EMAIL` | Your support email | Your official support email | Rendered on the **Contact Us** page and **Privacy Policy** (`mailto:` links). |
-| `VITE_WHATSAPP_NUMBER` | Digits only (e.g. `15551234567`) | Digits only in E.164 format without `+` | Powers the optional WhatsApp quick-chat button on the **Contact Us** page (`https://wa.me/...`). |
+| `VITE_API_BASE_URL` | *(leave blank)* | `https://your-service.onrender.com` | Backend origin (no trailing slash). Locally, `vite.config.js` proxies `/api/*` to `http://localhost:5000`. |
+| `VITE_CONTACT_EMAIL` | *(optional placeholder)* | *(optional placeholder)* | Support contact email shown on Contact Us & Privacy Policy. |
+| `VITE_WHATSAPP_NUMBER` | *(blank or test digits)* | *(blank or digits)* | Optional WhatsApp link (`wa.me/...`); leave blank if unused. |
 
 ---
 
-## 4. Verification Before Running
+## 4. Quick Local Verification
 
-- Confirm `server/.env` has `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_ORIGIN` filled in.
-- Confirm `GET http://localhost:5000/api/health` responds with `"status": "ok"` and `"database": "connected"`.
-- Confirm `GET /api/admin/stats` returns `401` when unauthenticated.
+- Confirm `GET http://localhost:5000/api/health` returns `200` with `"database": "connected"`.
+- Confirm `GET http://localhost:5000/api/admin/stats` returns `401` when logged out.
+- Confirm submitting a dummy PDF/DOCX on `/submit-profile` stores the file inside `server/private-uploads/resumes/` (ignored by Git) and logs a `[dev-notify]` line in the server terminal.

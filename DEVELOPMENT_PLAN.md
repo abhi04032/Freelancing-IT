@@ -1,6 +1,6 @@
 # Development Plan — Independent IT Career Support
 
-> **Status:** Draft — Awaiting Stakeholder Approval Before Coding Begins  
+> **Status:** Updated for **Zero-Budget Learning Strategy (`$0`)** — Original phased architecture preserved, with Cloudinary and SMTP made **optional** and private local resume storage + console notifications configured as free defaults.  
 > **Primary Inputs Reviewed:**
 > - [PRD.md](./PRD.md)
 > - [design preference/DESIGN_GUIDELINES.md](./design%20preference/DESIGN_GUIDELINES.md)
@@ -10,12 +10,12 @@
 
 ## Executive Summary
 
-This document defines the end-to-end engineering plan for **Independent IT Career Support**, a US-focused freelance IT career support web application and private Admin Operations Portal.
+This document defines the end-to-end engineering plan for **Independent IT Career Support**, operated as a **zero-budget (`$0`) full-stack learning project** with a public website and private Admin Operations Portal.
 
 - **Public Website (`/`, `/services`, `/about`, `/how-it-works`, `/submit-profile`, `/contact`, `/privacy-policy`, `/terms-and-conditions`):** Built in React + Vite + Tailwind CSS + Lucide React, following the visual craft, navy/blue palette, glassmorphic cards, and motion patterns from the Google Stitch exports while strictly enforcing `PRD.md` truthfulness rules and required form/service specifications.
-- **Private Admin Portal (`/admin/login`, `/admin`, `/admin/candidates`, `/admin/inquiries`):** Protected SPA section backed by Express.js, JWT `HttpOnly` cookie auth, MongoDB Atlas, private Cloudinary resume storage, and Nodemailer notifications.
+- **Private Admin Portal (`/admin/login`, `/admin`, `/admin/candidates`, `/admin/inquiries`):** Protected SPA section backed by Express.js, JWT `HttpOnly` cookie auth, CSRF defense, **MongoDB Atlas M0 Free**, **private local resume storage (`server/private-uploads/resumes/`, with optional Cloudinary)**, and **PII-free console notification logging (with optional SMTP/Nodemailer)**.
 
-No application source files have been written yet. Development will begin only after you review and approve this plan (and clarify the items flagged in Section 12).
+> **Important Zero-Budget Notice:** Local private storage is intended for local learning/testing with dummy PDF/DOCX files only (Render Free uses an ephemeral filesystem). Never upload real candidate documents or personal data in learning mode.
 
 ---
 
@@ -174,8 +174,8 @@ server/
 | `bcryptjs` | Password hashing (cost factor >= 12) |
 | `jsonwebtoken` | Admin session token signing/verification |
 | `multer` | Multipart form-data parsing (`memoryStorage`, 5 MB limit) |
-| `cloudinary` | Private/authenticated resume upload, signed URL generation, and deletion |
-| `nodemailer` | SMTP / transactional email notifications |
+| `cloudinary` *(optional)* | Optional private/authenticated cloud resume upload/signed URL/delete when credentials are provided (defaults to private local disk when unset) |
+| `nodemailer` *(optional)* | Optional SMTP transactional emails (defaults to PII-free `[dev-notify]` console logging when unset) |
 | `adm-zip` (or native `zlib`/buffer signature check) | Inspect `.docx` ZIP contents (`[Content_Types].xml`, `word/document.xml`) to verify genuine DOCX files |
 | `morgan` | HTTP request logging (privacy-safe—no request bodies/PII) |
 | `vitest` / `jest` + `supertest` (dev) | Automated API & security integration tests |
@@ -256,7 +256,7 @@ Grounded in `home_premium_motion_experience/code.html` and `PRD.md` Section 9:
 | `POST /api/admin/candidates/:id/notes` | Admin | Append timestamped internal note attributed to logged-in admin |
 | `PATCH /api/admin/candidates/:id/follow-up` | Admin | Set/clear `nextFollowUpAt` & `followUpNote` |
 | `GET /api/admin/candidates/:id/resume` | Admin | Generate short-lived signed URL (<= 120s) or stream private file with `Content-Disposition` + `nosniff` |
-| `DELETE /api/admin/candidates/:id` | Admin | Delete private Cloudinary asset + remove MongoDB record (for privacy deletion requests) |
+| `DELETE /api/admin/candidates/:id` | Admin | Delete private local or Cloudinary resume + remove MongoDB record (for privacy deletion requests) |
 | `GET /api/admin/inquiries` | Admin | Paginated list with `search`, `status`, `serviceRequired`, `sort` |
 | `GET /api/admin/inquiries/:id` | Admin | Full inquiry detail, `internalNotes`, `statusHistory` |
 | `PATCH /api/admin/inquiries/:id/status` | Admin | Transition across 5-stage workflow + append `statusHistory` |
@@ -270,19 +270,19 @@ Grounded in `home_premium_motion_experience/code.html` and `PRD.md` Section 9:
 
 ---
 
-## 9. Resume Upload & Private Storage
+## 9. Resume Upload & Private Storage (Zero-Budget Local Default + Optional Cloudinary)
 
-1. **Client Validation (`ResumeDropzone`):** Accept `.pdf,.docx` only (note: remove `.doc` present in Stitch `submit_your_profile/code.html` line 168 to match `PRD.md`'s strict PDF/DOCX-only rule), enforce `file.size <= 5 * 1024 * 1024` (5 MB) before upload, display clear file card + error messaging.
-2. **Server Multer Validation (`uploadMiddleware.js`):** Use `multer.memoryStorage()` with `limits: { fileSize: 5 * 1024 * 1024, files: 1 }` so unvalidated files never touch local disk.
+1. **Client Validation (`ResumeDropzone`):** Accept `.pdf,.docx` only, enforce `file.size <= 5 * 1024 * 1024` (5 MB) before upload, display clear file card + error messaging.
+2. **Server Multer Validation (`uploadMiddleware.js`):** Use `multer.memoryStorage()` with `limits: { fileSize: 5 * 1024 * 1024, files: 1 }` so unvalidated files never touch disk.
 3. **Deep Binary / Magic-Byte Validation (`fileMagicBytes.js`):**
    - **PDF:** Buffer starts with `%PDF-` (`0x25 0x50 0x44 0x46 0x2D`).
    - **DOCX:** Buffer starts with ZIP header (`PK\x03\x04`) **and** ZIP central directory contains `[Content_Types].xml` and `word/document.xml` (preventing arbitrary `.zip` or `.exe` renamed to `.docx`).
-4. **Private Cloud Upload (`storageService.js`):**
-   - Upload stream to **Cloudinary** with `resource_type: 'raw'`, `type: 'authenticated'` (or `'private'`), `folder: 'independent-it-career-support/resumes'`, `public_id: <uuid>`.
-   - Store only `{ publicId, originalFilename, mimeType, fileSizeBytes, storageProvider: 'cloudinary', uploadedAt }` in MongoDB.
-   - If MongoDB `Candidate.create()` fails after upload, immediately roll back by calling `cloudinary.uploader.destroy(publicId, { resource_type: 'raw', type: 'authenticated' })`.
+4. **Private Storage (`storageService.js`):**
+   - **Zero-Budget Default (`local` mode):** Writes validated dummy files outside public folders into `server/private-uploads/resumes/` (`deliveryType: 'private_local'`, `storageProvider: 'local'`), guarded by `resolveSafeLocalResumePath()` against `../`, `..\`, `%`, and null-byte traversal. Intended for local learning/testing only (ephemeral on Render Free).
+   - **Optional Cloud (`cloudinary` mode):** If Cloudinary credentials are provided, uploads stream with `resource_type: 'raw'`, `type: 'authenticated'`.
+   - If MongoDB `Candidate.create()` fails after upload, immediately roll back and delete the stored file.
 5. **Authorized Admin Access (`GET /api/admin/candidates/:id/resume`):**
-   - Either stream the authenticated asset through Express with `Content-Type`, `Content-Disposition: attachment; filename="..."`, `X-Content-Type-Options: nosniff`, `Cache-Control: no-store` **or** generate a `<= 120s` expiring Cloudinary signed download URL (`private_download_url` / signed URL). Streaming through Express avoids exposing storage provider internals to the client and works reliably across all browsers.
+   - Protected by `requireAdmin` + CSRF checks + audit log. Local files stream securely through `?download=stream` with `Content-Type`, `Content-Disposition: attachment; filename="..."`, `X-Content-Type-Options: nosniff`, and `Cache-Control: no-store`; Cloudinary assets issue short-lived signed URLs (`<= 120s`).
 
 ---
 
@@ -310,11 +310,12 @@ Grounded in `home_premium_motion_experience/code.html` and `PRD.md` Section 9:
 - **Rate Limiting:** `loginLimiter` (5–10 attempts / 15 min / IP), `submissionLimiter` (10 submissions / hour / IP) + hidden honeypot field on public forms, `globalApiLimiter`.
 - **Privacy & Backups:** `Consent to Share` strictly opt-in (`false` default), Admin UI highlights `Review Only` candidates, `DELETE` endpoint removes both DB record and Cloudinary file, MongoDB Atlas automated daily backups/snapshots enabled.
 
-### 11.2 Deployment Topology
-- **Source Control:** GitHub repository (`client/` + `server/`).
-- **Frontend (Vercel):** Root directory `client`, build command `npm run build`, output `dist`, `vercel.json` SPA rewrites (`/(.*) -> /index.html`), env vars `VITE_API_BASE_URL`, `VITE_WHATSAPP_NUMBER`, `VITE_CONTACT_EMAIL`.
-- **Backend (Render):** Root directory `server`, build `npm install`, start `npm start`, health check `/api/health`, env vars `NODE_ENV=production`, `PORT`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `ADMIN_NOTIFICATION_EMAIL`.
-- **Cross-Origin Cookie Note (Critical):** Because Vercel (`*.vercel.app` or custom domain) and Render (`*.onrender.com`) are different sites by default, cross-origin `HttpOnly` cookies require `SameSite=None; Secure=true` **and** `app.set('trust proxy', 1)` in Express (or a custom domain/Vercel rewrite proxy `/api/* -> Render` so cookies remain first-party `SameSite=Lax`). Using a Vercel rewrite proxy or custom domain under one apex domain avoids Safari/ITP third-party cookie blocking!
+### 11.2 Zero-Budget Free Deployment Topology (Optional)
+- **Source Control:** **GitHub Free** private repository (`client/` + `server/`).
+- **Frontend (Vercel Hobby Free):** Root directory `client`, build command `npm run build`, output `dist`, `vercel.json` SPA rewrites & security headers, provider subdomain (`https://<project>.vercel.app`, no paid custom domain required).
+- **Backend (Render Free — `render.yaml` `plan: free`):** Root directory `server`, build `npm install`, start `npm start`, health check `/api/health`, required env vars `NODE_ENV=production`, `PORT`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN`, `COOKIE_SAME_SITE=none`, `COOKIE_SECURE=true`, `RESUME_STORAGE_MODE=auto` (Cloudinary & SMTP optional).
+- **Database:** **MongoDB Atlas M0 Free** (`512 MB`, manual backups only).
+- **Free-Tier Limitations:** Render Free sleeps after ~15 minutes of inactivity and wipes local disk files (`server/private-uploads/resumes/`) on sleep/restart/redeploy; cross-origin `.vercel.app` + `.onrender.com` cookies require Chrome/Edge/Firefox unless hosted under one domain. Real inbox emails, persistent server disks, automated M10+ snapshots, and custom domains require external/paid plans and are not required for learning.
 
 ---
 
@@ -330,10 +331,10 @@ Grounded in `home_premium_motion_experience/code.html` and `PRD.md` Section 9:
 ### 12.2 Technical Risks & Mitigations
 | Risk | Impact | Mitigation |
 | :--- | :--- | :--- |
-| **Cross-Origin Cookie Blocking (Safari/Brave ITP)** between `vercel.app` and `onrender.com` | Admin login works in Chrome locally but fails silently in Safari production | Configure Vercel `/api/*` rewrite to Render backend (making auth cookies same-origin `SameSite=Lax`) OR host both under one custom apex domain (`app.` / `api.`). |
-| **Render Free-Tier Cold Starts (30–50s)** | Initial form submission or `/admin` load times out or looks frozen | Show clear `"Submitting securely..."` / `"Connecting to server..."` states, set generous `60s` client timeout on multipart upload, and document paid always-on Render tier recommendation. |
+| **Cross-Origin Cookie Blocking (Safari/Brave ITP)** between `.vercel.app` and `.onrender.com` | Admin login works in Chrome locally/free hosting but can be blocked in Safari without a custom domain | Use Chrome/Edge/Firefox on free provider URLs (with `SameSite=None; Secure=true`), or optionally add a Vercel `/api/*` rewrite (noting Vercel body size limits on uploads). |
+| **Render Free-Tier Cold Starts & Ephemeral Disk** | First request after ~15m sleep takes 30–60s; local resumes in `server/private-uploads/resumes/` wipe on sleep/restart | Show clear `"Submitting securely..."` / `"Connecting to server..."` states with `60s` upload timeout; treat local storage strictly as temporary learning/dev storage (persistent cloud storage requires an external service such as Cloudinary Free or paid disk). |
 | **Spoofed Resume Uploads (`.exe` renamed to `.docx`/`.pdf`)** | Security risk to admins downloading files | Enforce 5 MB limit + magic-byte `%PDF-` check + `.docx` ZIP inner-file check (`word/document.xml`), and serve downloads with `X-Content-Type-Options: nosniff` + `Content-Disposition: attachment`. |
-| **Orphaned Cloudinary Files or Failed Emails** | Storage leaks or lost form submissions | Roll back Cloudinary upload if DB write fails; decouple Nodemailer dispatch in a non-blocking `try/catch` so DB saves still return `201 Created`. |
+| **Orphaned Storage Files or Failed Emails** | Storage leaks or lost form submissions | Roll back local/cloud upload if DB write fails; log PII-free `[dev-notify]` console events by default when SMTP is unset, or wrap optional Nodemailer calls in `try/catch`. |
 | **Pre-Existing Empty / Duplicate Folders in Workspace** | During inspection we observed empty `client/` (0 files), empty `server/src/` & `server/tests/` (0 files), pre-populated `server/node_modules/` (177 dirs) & root `node_modules/` without `package.json`, and an empty `design-preferences/` folder alongside `design preference/` | Before Phase 1 scaffolding, confirm cleanup of empty `design-preferences/` and stale `node_modules/` so `npm install` generates clean lockfiles and `package.json` manifests. |
 
 ### 12.3 Design Inconsistencies Found Across Stitch Exports vs. `PRD.md`

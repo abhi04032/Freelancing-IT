@@ -41,7 +41,14 @@ export const sendInquiryNotifications = async (inquiry, deps = {}) => {
   const { smtp } = getEnv();
   const transporter = deps.transporter ?? createTransporter();
   if (!transporter) {
-    return { admin: { sent: false, skipped: true }, user: { sent: false, skipped: true } };
+    console.info(
+      `[dev-notify] Inquiry notification logged (SMTP disabled) id=${inquiry?._id || 'new'} service="${inquiry?.serviceRequired || 'unknown'}" status="${inquiry?.status || 'New'}"`
+    );
+    return {
+      mode: 'console',
+      admin: { sent: false, skipped: true, logged: true },
+      user: { sent: false, skipped: true, logged: true },
+    };
   }
 
   const results = {};
@@ -107,7 +114,14 @@ export const sendCandidateNotifications = async (candidate, deps = {}) => {
   const { smtp } = getEnv();
   const transporter = deps.transporter ?? createTransporter();
   if (!transporter) {
-    return { admin: { sent: false, skipped: true }, user: { sent: false, skipped: true } };
+    console.info(
+      `[dev-notify] Candidate notification logged (SMTP disabled) id=${candidate?._id || 'new'} status="${candidate?.status || 'New'}" shareConsent=${Boolean(candidate?.consentToShare)} storage="${candidate?.resume?.storageProvider || 'unknown'}"`
+    );
+    return {
+      mode: 'console',
+      admin: { sent: false, skipped: true, logged: true },
+      user: { sent: false, skipped: true, logged: true },
+    };
   }
 
   const shareConsentLabel = candidate.consentToShare ? 'YES' : 'NO (Review Only)';

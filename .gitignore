@@ -19,6 +19,8 @@ uploads/
 server/uploads/
 resumes/
 server/resumes/
+private-uploads/
+server/private-uploads/
 *.pdf
 *.doc
 *.docx

@@ -31,6 +31,7 @@ import {
 import {
   addCandidateNote,
   deleteCandidateRecord,
+  downloadCandidateResumeFile,
   fetchAdminStats,
   fetchCandidateDetail,
   fetchCandidateResumeAccess,
@@ -287,14 +288,19 @@ export default function AdminCandidatesPage() {
     }
   };
 
-  const handleResumeAccess = async (candidateId) => {
+  const handleResumeAccess = async (candidateId, fallbackName) => {
     setBusyAction('resume');
     setFeedback({ type: '', text: '' });
     try {
       const res = await fetchCandidateResumeAccess(candidateId);
-      const signedUrl = res?.data?.signedUrl;
-      if (signedUrl) {
-        window.open(signedUrl, '_blank', 'noopener,noreferrer');
+      const access = res?.data;
+      if (access?.signedUrl) {
+        window.open(access.signedUrl, '_blank', 'noopener,noreferrer');
+      } else if (access?.streamPath) {
+        await downloadCandidateResumeFile(
+          access.streamPath,
+          access.filename || fallbackName || 'resume'
+        );
       }
     } catch (err) {
       if (!handleAuthError(err)) {
@@ -495,15 +501,22 @@ export default function AdminCandidatesPage() {
               {selectedCandidate.resume?.originalFilename || 'Resume File'}
             </p>
             <p className="text-[11px] text-primary-fixed-dim tabular-nums">
-              {formatBytes(selectedCandidate.resume?.fileSizeBytes)} • Private
-              Authenticated Storage
+              {formatBytes(selectedCandidate.resume?.fileSizeBytes)} •{' '}
+              {selectedCandidate.resume?.storageProvider === 'local'
+                ? 'Private Local Storage (Dev/Temp)'
+                : 'Private Authenticated Storage'}
             </p>
           </div>
         </div>
         <button
           type="button"
           disabled={busyAction === 'resume'}
-          onClick={() => handleResumeAccess(selectedCandidate._id)}
+          onClick={() =>
+            handleResumeAccess(
+              selectedCandidate._id,
+              selectedCandidate.resume?.originalFilename
+            )
+          }
           className="px-3.5 py-2 rounded-lg bg-brand-accent hover:bg-[#2468C5] text-white text-xs font-semibold shrink-0 inline-flex items-center gap-1.5 disabled:opacity-50"
         >
           {busyAction === 'resume' ? (

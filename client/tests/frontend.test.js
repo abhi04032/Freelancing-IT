@@ -8,6 +8,7 @@ import {
 } from '../src/lib/validationSchemas.js';
 import { apiRequest } from '../src/lib/apiClient.js';
 import {
+  downloadCandidateResumeFile,
   fetchAdminStats,
   fetchCandidates,
   loginAdmin,
@@ -127,6 +128,71 @@ describe('Phase 4 Frontend Validation, Auth Client & Security Checks', () => {
         false,
         `Unexpected WebStorage usage in ${file}`
       );
+    }
+  });
+
+  it('downloads private local resumes with credentials and X-Requested-With header', async () => {
+    const originalFetch = globalThis.fetch;
+    const originalDocument = globalThis.document;
+    const originalCreateObjectURL = URL.createObjectURL;
+    const originalRevokeObjectURL = URL.revokeObjectURL;
+
+    const calls = [];
+    let clickedDownloadName = '';
+    globalThis.fetch = async (url, init) => {
+      calls.push({ url, init });
+      if (url.includes('unauthorized')) {
+        return new Response(
+          JSON.stringify({
+            success: false,
+            error: { code: 'UNAUTHORIZED', message: 'Authentication required.' },
+          }),
+          { status: 401, headers: { 'content-type': 'application/json' } }
+        );
+      }
+      return new Response(Buffer.from('%PDF-1.7\n%dummy'), {
+        status: 200,
+        headers: {
+          'content-type': 'application/pdf',
+          'content-disposition': 'attachment; filename="dummy_resume.pdf"',
+        },
+      });
+    };
+
+    const fakeLink = {
+      href: '',
+      download: '',
+      click() {
+        clickedDownloadName = this.download;
+      },
+      remove() {},
+    };
+    globalThis.document = {
+      createElement: () => fakeLink,
+      body: { appendChild() {} },
+    };
+    URL.createObjectURL = () => 'blob:mock-resume-url';
+    URL.revokeObjectURL = () => {};
+
+    try {
+      await downloadCandidateResumeFile(
+        '/api/admin/candidates/cand_1/resume?download=stream',
+        'fallback.pdf'
+      );
+      assert.equal(calls.length, 1);
+      assert.equal(calls[0].init.credentials, 'include');
+      assert.equal(calls[0].init.headers['X-Requested-With'], 'XMLHttpRequest');
+      assert.equal(clickedDownloadName, 'dummy_resume.pdf');
+
+      await assert.rejects(
+        () => downloadCandidateResumeFile('/api/admin/candidates/unauthorized/resume'),
+        (err) => err.status === 401 && err.code === 'UNAUTHORIZED'
+      );
+    } finally {
+      globalThis.fetch = originalFetch;
+      globalThis.document = originalDocument;
+      URL.createObjectURL = originalCreateObjectURL;
+      URL.revokeObjectURL = originalRevokeObjectURL;
     }
   });
 });
