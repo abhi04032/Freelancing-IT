@@ -7,12 +7,15 @@ let shuttingDown = false;
 
 const startServer = async () => {
   try {
+    console.log(
+      `[server] Starting API service (NODE_ENV=${env.nodeEnv}, PORT=${env.port})...`
+    );
     validateProductionEnv();
     await connectDB();
 
-    server = app.listen(env.port, () => {
+    server = app.listen(env.port, '0.0.0.0', () => {
       console.log(
-        `[server] Independent IT Career Support API running on port ${env.port} (${env.nodeEnv})`
+        `[server] Independent IT Career Support API listening on 0.0.0.0:${env.port} (${env.nodeEnv})`
       );
     });
   } catch (error) {

@@ -22,4 +22,29 @@ describe('GET /api/health', () => {
       await new Promise((resolve) => server.close(resolve));
     }
   });
+
+  it('binds on 0.0.0.0 and returns 503 degraded in production when DB is disconnected', async () => {
+    const prevNodeEnv = process.env.NODE_ENV;
+    process.env.NODE_ENV = 'production';
+
+    const server = await new Promise((resolve) => {
+      const s = app.listen(0, '0.0.0.0', () => resolve(s));
+    });
+
+    try {
+      const { port, address } = server.address();
+      assert.equal(address, '0.0.0.0');
+
+      const response = await fetch(`http://127.0.0.1:${port}/api/health`);
+      const body = await response.json();
+
+      assert.equal(response.status, 503);
+      assert.equal(body.success, false);
+      assert.equal(body.status, 'degraded');
+      assert.equal(body.database, 'disconnected');
+    } finally {
+      process.env.NODE_ENV = prevNodeEnv;
+      await new Promise((resolve) => server.close(resolve));
+    }
+  });
 });

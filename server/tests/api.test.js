@@ -76,13 +76,34 @@ describe('Phase 1 Backend Core & Security Integration', () => {
     process.env = { ...originalEnv };
   });
 
-  it('rejects missing or short JWT_SECRET in production env validation', () => {
+  it('rejects missing or short JWT_SECRET and malformed MONGODB_URI without exposing secrets', () => {
     process.env.NODE_ENV = 'production';
     process.env.MONGODB_URI = 'mongodb+srv://placeholder';
     process.env.CLIENT_ORIGIN = 'https://app.example.com';
     process.env.JWT_SECRET = 'too-short';
 
     assert.throws(() => validateProductionEnv(), /at least 32 characters/i);
+
+    process.env.JWT_SECRET = 'super-secure-random-jwt-secret-at-least-32-chars';
+    process.env.MONGODB_URI = '"mongodb+srv://secretuser:secretpass@cluster.example.net/db"';
+    assert.throws(
+      () => validateProductionEnv(),
+      (err) =>
+        /quotation marks/i.test(err.message) && !err.message.includes('secretpass')
+    );
+
+    process.env.MONGODB_URI = 'MONGODB_URI=mongodb+srv://secretuser:secretpass@cluster.example.net/db';
+    assert.throws(
+      () => validateProductionEnv(),
+      (err) =>
+        /MONGODB_URI="/i.test(err.message) && !err.message.includes('secretpass')
+    );
+
+    process.env.MONGODB_URI = 'https://cloud.mongodb.com/v2/cluster';
+    assert.throws(
+      () => validateProductionEnv(),
+      /start with "mongodb:\/\/" or "mongodb\+srv:\/\/"/i
+    );
   });
 
   it('creates an inquiry via POST /api/inquiries and survives SMTP failure gracefully', async () => {
