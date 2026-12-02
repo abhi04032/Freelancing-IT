@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Building2,
+  CheckCircle2,
   Compass,
   Eye,
   FileSearch,
