@@ -37,6 +37,11 @@ export const login = async (req, res, next) => {
 
     const hashToCompare = admin ? admin.passwordHash : DUMMY_BCRYPT_HASH;
     const passwordMatches = await bcrypt.compare(password, hashToCompare);
+    console.info('[auth-diag] login check', {
+      adminFound: Boolean(admin),
+      hasPasswordHash: Boolean(admin?.passwordHash),
+      passwordMatches: Boolean(passwordMatches),
+    });
 
     if (!admin || !passwordMatches) {
       return next(
