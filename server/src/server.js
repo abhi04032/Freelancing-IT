@@ -1,6 +1,8 @@
+import mongoose from 'mongoose';
 import app from './app.js';
 import { env, validateProductionEnv } from './config/env.js';
 import { connectDB, disconnectDB } from './config/db.js';
+import Admin from './models/Admin.js';
 
 let server;
 let shuttingDown = false;
@@ -12,6 +14,16 @@ const startServer = async () => {
     );
     validateProductionEnv();
     await connectDB();
+
+    if (mongoose.connection.readyState === 1) {
+      const adminCount = await Admin.countDocuments();
+      console.info('[db-diag] MongoDB runtime target', {
+        dbName: mongoose.connection.name,
+        host: mongoose.connection.host,
+        adminCollection: Admin.collection.name,
+        adminCount,
+      });
+    }
 
     server = app.listen(env.port, '0.0.0.0', () => {
       console.log(
